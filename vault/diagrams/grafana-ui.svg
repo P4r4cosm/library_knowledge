@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" font-family="Consolas, monospace">
+  <!-- Grafana Dark-Chrome UI Mockup -->
+  <rect width="760" height="400" fill="#111217" stroke="#555" stroke-width="2"/>
+  <rect x="0" y="0" width="760" height="34" fill="#181b1f"/>
+  <circle cx="18" cy="17" r="7" fill="#f46800"/>
+  <text x="34" y="21" fill="#e6edf3" font-size="13" font-weight="bold">Grafana  /  ASP.NET Core Production Dashboard (RED + Logs)</text>
+  <rect x="612" y="6" width="136" height="22" fill="#22252b" stroke="#3c434d"/>
+  <text x="680" y="21" text-anchor="middle" fill="#6ed0e0" font-size="11">Last 1 hour  ▾</text>
+
+  <!-- Panel 1: RPS & Error Rate -->
+  <rect x="14" y="46" width="360" height="162" fill="#181b1f" stroke="#2c3235"/>
+  <text x="24" y="65" fill="#d8d9da" font-size="11.5" font-weight="bold">HTTP Request Rate &amp; 5xx Errors (PromQL)</text>
+  <text x="24" y="81" fill="#8e949c" font-size="9.5">sum(rate(http_server_request_duration_seconds_count[5m]))</text>
+  <!-- Grid lines -->
+  <line x1="34" y1="100" x2="360" y2="100" stroke="#2a2f36"/>
+  <line x1="34" y1="135" x2="360" y2="135" stroke="#2a2f36"/>
+  <line x1="34" y1="170" x2="360" y2="170" stroke="#2a2f36"/>
+  <!-- Green 2xx line -->
+  <polyline points="34,142 80,136 130,130 180,122 230,115 280,124 330,118 360,116" fill="none" stroke="#73bf69" stroke-width="2.2"/>
+  <!-- Red 5xx spike -->
+  <polyline points="34,169 130,169 180,168 215,126 245,124 275,168 360,169" fill="none" stroke="#f2495c" stroke-width="2.2"/>
+  <text x="230" y="110" text-anchor="middle" fill="#ff7383" font-size="10" font-weight="bold">▲ Spike 5xx (DB Pool Exhausted)</text>
+  <text x="34" y="194" fill="#73bf69" font-size="10">■ 2xx: 420 req/s</text>
+  <text x="190" y="194" fill="#f2495c" font-size="10">■ 5xx: 14 req/s (Alert!)</text>
+
+  <!-- Panel 2: P95 / P99 Latency -->
+  <rect x="386" y="46" width="360" height="162" fill="#181b1f" stroke="#2c3235"/>
+  <text x="396" y="65" fill="#d8d9da" font-size="11.5" font-weight="bold">Latency P50 / P95 / P99 (histogram_quantile)</text>
+  <text x="396" y="81" fill="#8e949c" font-size="9.5">histogram_quantile(0.99, sum by (le)(rate(..._bucket[5m])))</text>
+  <line x1="406" y1="100" x2="732" y2="100" stroke="#2a2f36"/>
+  <line x1="406" y1="135" x2="732" y2="135" stroke="#2a2f36"/>
+  <line x1="406" y1="170" x2="732" y2="170" stroke="#2a2f36"/>
+  <!-- P99 -->
+  <polyline points="406,148 470,145 530,142 585,103 615,101 650,144 732,146" fill="none" stroke="#ff9830" stroke-width="2.2"/>
+  <!-- P50 -->
+  <polyline points="406,164 530,163 600,159 660,163 732,164" fill="none" stroke="#5794f2" stroke-width="2"/>
+  <text x="406" y="194" fill="#ff9830" font-size="10">■ P99: 1.84s (SLA &lt; 0.5s!)</text>
+  <text x="598" y="194" fill="#5794f2" font-size="10">■ P50: 28ms</text>
+
+  <!-- Panel 3: Loki Logs Explore -->
+  <rect x="14" y="220" width="732" height="166" fill="#181b1f" stroke="#2c3235"/>
+  <rect x="24" y="230" width="712" height="24" fill="#0b0c0e" stroke="#3c434d"/>
+  <text x="34" y="246" fill="#fade2a" font-size="11">LogQL&gt;  {app="orders-api", env="prod"} |= "ERROR" | json | TraceId="4bf92f3577b34da6"</text>
+
+  <text x="26" y="274" fill="#8e949c" font-size="10">14:22:08.112</text>
+  <rect x="108" y="264" width="40" height="14" fill="#8f1d1d"/>
+  <text x="128" y="275" text-anchor="middle" fill="#fff" font-size="9.5">ERR</text>
+  <text x="156" y="274" fill="#e6edf3" font-size="10">Npgsql.NpgsqlException: Connection pool has been exhausted (MaxPoolSize=100)</text>
+
+  <text x="26" y="296" fill="#8e949c" font-size="10">14:22:08.115</text>
+  <rect x="108" y="286" width="40" height="14" fill="#8a5a00"/>
+  <text x="128" y="297" text-anchor="middle" fill="#fff" font-size="9.5">WRN</text>
+  <text x="156" y="296" fill="#e6edf3" font-size="10">Polly Retry attempt 1/3 for POST /api/payments TraceId=4bf92f3577b34da6</text>
+
+  <text x="26" y="318" fill="#8e949c" font-size="10">14:22:08.420</text>
+  <rect x="108" y="308" width="40" height="14" fill="#1b5e20"/>
+  <text x="128" y="319" text-anchor="middle" fill="#fff" font-size="9.5">INF</text>
+  <text x="156" y="318" fill="#c9d1d9" font-size="10">Outbox message 8812 published to rabbitmq://orders.events in 4.2ms</text>
+
+  <rect x="26" y="338" width="708" height="36" fill="#1f2937" stroke="#3b82f6"/>
+  <text x="38" y="354" fill="#93c5fd" font-size="10.5" font-weight="bold">СВЯЗКА В ПРОДЕ: Метрика (Prometheus) → показала спайк 5xx → по времени и TraceId</text>
+  <text x="38" y="368" fill="#e5e7eb" font-size="10">прыгаем в логи (Loki) и в трейс (Tempo/Jaeger) → видим конкретный медленный SQL-запрос!</text>
+</svg>

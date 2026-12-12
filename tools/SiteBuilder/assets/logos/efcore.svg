@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="6" fill="#512bd4"/>
+  <ellipse cx="32" cy="18" rx="18" ry="7" fill="#ffffff"/>
+  <path d="M14 18v12c0 4 8 7 18 7s18-3 18-7V18" fill="none" stroke="#ffffff" stroke-width="3.5"/>
+  <path d="M14 30v12c0 4 8 7 18 7s18-3 18-7V30" fill="none" stroke="#c8b6ff" stroke-width="3.5"/>
+  <text x="32" y="59" text-anchor="middle" font-family="Consolas,monospace" font-size="11" font-weight="bold" fill="#ffeb3b">EF CORE</text>
+</svg>

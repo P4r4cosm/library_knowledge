@@ -1,0 +1,20 @@
+# Конфигурация Prometheus: кого и как часто опрашивать (Pull-модель)
+global:
+  scrape_interval: 10s     # В проде обычно 15s-30s
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Сам Prometheus (метрики своего здоровья)
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  # Метрики, пришедшие от .NET-сервисов через OpenTelemetry Collector
+  - job_name: 'otel-collector'
+    static_configs:
+      - targets: ['otel-collector:8889']
+
+  # Если .NET-сервис запущен на хосте и отдаёт /metrics напрямую (через OpenTelemetry.Exporter.Prometheus.AspNetCore):
+  - job_name: 'local-dotnet-api'
+    static_configs:
+      - targets: ['host.docker.internal:5000']

@@ -1,0 +1,42 @@
+@using Microsoft.AspNetCore.Components
+@using Microsoft.AspNetCore.Components.Web
+@inject IPriceFormatter Formatter
+
+<div class="order-card" data-testid="order-card">
+    <h3>@Title</h3>
+    <p>
+        Количество: <strong data-testid="qty">@Count</strong>
+        · Итого: <span data-testid="total">@Formatter.Format(Count * UnitPrice)</span>
+    </p>
+    <button type="button" data-testid="inc-btn" @onclick="IncrementAsync">+1</button>
+    @if (Count >= 5)
+    {
+        <div data-testid="bulk-badge">Оптовая скидка доступна!</div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Title { get; set; } = "Заказ";
+    [Parameter] public int InitialCount { get; set; } = 1;
+    [Parameter] public decimal UnitPrice { get; set; } = 500m;
+    [Parameter] public EventCallback<int> OnCountChanged { get; set; }
+
+    public int Count { get; private set; }
+    private bool _initialized;
+
+    protected override void OnParametersSet()
+    {
+        if (!_initialized)
+        {
+            Count = InitialCount;
+            _initialized = true;
+        }
+    }
+
+    public async Task IncrementAsync()
+    {
+        Count++;
+        if (OnCountChanged.HasDelegate)
+            await OnCountChanged.InvokeAsync(Count);
+    }
+}

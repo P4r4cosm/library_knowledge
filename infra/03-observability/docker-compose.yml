@@ -1,0 +1,82 @@
+# ==============================================================================
+# Стенд 03: Полный стек наблюдаемости (Observability)
+#   Базовый стек: Prometheus + Grafana + Loki + OpenTelemetry Collector
+#   Запуск:  docker compose -f infra/03-observability/docker-compose.yml up -d
+#
+#   + Опционально поднять Elasticsearch + Kibana (требует +2 ГБ RAM):
+#            docker compose -f infra/03-observability/docker-compose.yml --profile elk up -d
+#
+# Интерфейсы:
+#   - Grafana:     http://localhost:3000  (без логина — anonymous Admin включён для локалки!)
+#   - Prometheus:  http://localhost:9090
+#   - Kibana (elk):http://localhost:5601
+# ==============================================================================
+
+services:
+  # OpenTelemetry Collector принимает OTLP (gRPC :4317 / HTTP :4318) от твоих .NET-сервисов
+  # и экспортирует метрики в Prometheus, а логи в Loki!
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.119.0
+    container_name: kb-otel-collector
+    command: ["--config=/etc/otelcol/config.yaml"]
+    volumes:
+      - ./otel-collector.yaml:/etc/otelcol/config.yaml:ro
+    ports:
+      - "4317:4317" # OTLP gRPC (OTEL_EXPORTER_OTLP_ENDPOINT=http://localhost:4317)
+      - "4318:4318" # OTLP HTTP
+      - "8889:8889" # Prometheus exporter endpoint
+
+  prometheus:
+    image: prom/prometheus:v3.2.0
+    container_name: kb-prometheus
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "9090:9090"
+
+  loki:
+    image: grafana/loki:3.4.2
+    container_name: kb-loki
+    command: -config.file=/etc/loki/local-config.yaml
+    ports:
+      - "3100:3100"
+
+  grafana:
+    image: grafana/grafana:11.5.2
+    container_name: kb-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      # Удобно для локального стенда: сразу входим админом без ввода паролей
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: "Admin"
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+    volumes:
+      # Автоматически подключаем Prometheus и Loki как Datasources при старте!
+      - ./grafana-datasources.yml:/etc/grafana/provisioning/datasources/datasources.yml:ro
+    depends_on:
+      - prometheus
+      - loki
+
+  # ---- Опциональный ELK-профиль (для сравнения Loki vs Elasticsearch) ----
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.17.2
+    container_name: kb-elasticsearch
+    profiles: ["elk"]
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+      - "ES_JAVA_OPTS=-Xms512m -Xmx512m" # ограничиваем JVM Heap, иначе съест пол-ноутбука!
+    ports:
+      - "9200:9200"
+
+  kibana:
+    image: docker.elastic.co/kibana/kibana:8.17.2
+    container_name: kb-kibana
+    profiles: ["elk"]
+    environment:
+      ELASTICSEARCH_HOSTS: '["http://elasticsearch:9200"]'
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch

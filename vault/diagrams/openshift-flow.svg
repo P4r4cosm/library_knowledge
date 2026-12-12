@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" font-family="Consolas, monospace">
+  <rect width="760" height="350" fill="#fcfcf7" stroke="#888" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="28" fill="#aa0000"/>
+  <text x="12" y="19" fill="#fff" font-size="13" font-weight="bold">OpenShift / Kubernetes Traffic Flow + Security Context (Random UID!)</text>
+
+  <!-- Client -->
+  <rect x="16" y="78" width="96" height="58" fill="#f2f1e8" stroke="#444" stroke-width="1.5"/>
+  <text x="64" y="102" text-anchor="middle" font-size="11" font-weight="bold">Browser</text>
+  <text x="64" y="119" text-anchor="middle" font-size="9.5" fill="#444">HTTPS :443</text>
+
+  <line x1="112" y1="107" x2="146" y2="107" stroke="#333" stroke-width="2"/>
+  <polygon points="144,102 153,107 144,112" fill="#333"/>
+
+  <!-- OpenShift Route / K8s Ingress -->
+  <rect x="153" y="64" width="144" height="86" fill="#fff0f0" stroke="#cc0000" stroke-width="2"/>
+  <text x="225" y="84" text-anchor="middle" font-size="11" font-weight="bold" fill="#aa0000">OpenShift Route</text>
+  <text x="225" y="100" text-anchor="middle" font-size="9.5" fill="#555">(в K8s = Ingress)</text>
+  <text x="225" y="118" text-anchor="middle" font-size="9.5" fill="#222">HAProxy Router</text>
+  <text x="225" y="135" text-anchor="middle" font-size="9.5" fill="#1b7e24">TLS Edge Termination</text>
+
+  <line x1="297" y1="107" x2="332" y2="107" stroke="#333" stroke-width="2"/>
+  <polygon points="330,102 339,107 330,112" fill="#333"/>
+
+  <!-- Service -->
+  <rect x="339" y="72" width="128" height="70" fill="#eef4fc" stroke="#1a355b" stroke-width="1.5"/>
+  <text x="403" y="92" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a355b">Service</text>
+  <text x="403" y="108" text-anchor="middle" font-size="9.5" fill="#222">ClusterIP :8080</text>
+  <text x="403" y="125" text-anchor="middle" font-size="9.5" fill="#555">selector: app=api</text>
+
+  <!-- Arrows to Pods -->
+  <line x1="467" y1="95" x2="516" y2="78" stroke="#1b7e24" stroke-width="1.8"/>
+  <line x1="467" y1="118" x2="516" y2="152" stroke="#1b7e24" stroke-width="1.8"/>
+
+  <!-- Pod 1 -->
+  <rect x="516" y="42" width="224" height="74" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="528" y="60" font-size="11" font-weight="bold" fill="#145217">Pod #1 (orders-api-7d9f)</text>
+  <text x="528" y="76" font-size="9.5" fill="#222">.NET 10 Container :8080</text>
+  <text x="528" y="91" font-size="9.5" fill="#1b5e20">/health/ready = 200 OK ✓</text>
+  <text x="528" y="106" font-size="9.5" fill="#883300">UID: 1000670000 (SCC!)</text>
+
+  <!-- Pod 2 -->
+  <rect x="516" y="128" width="224" height="74" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="528" y="146" font-size="11" font-weight="bold" fill="#145217">Pod #2 (orders-api-9a1c)</text>
+  <text x="528" y="162" font-size="9.5" fill="#222">.NET 10 Container :8080</text>
+  <text x="528" y="177" font-size="9.5" fill="#1b5e20">/health/live  = 200 OK ✓</text>
+  <text x="528" y="192" font-size="9.5" fill="#883300">UID: 1000670000 (non-root)</text>
+
+  <!-- ConfigMap & Secret -->
+  <rect x="16" y="218" width="724" height="114" fill="#fffce0" stroke="#cc7700" stroke-width="1.5"/>
+  <text x="30" y="240" font-size="11.5" font-weight="bold" fill="#8f4700">Главные грабли OpenShift для .NET-разработчика:</text>
+  <text x="30" y="261" font-size="10.5" fill="#222">1. OpenShift запускает контейнер от СЛУЧАЙНОГО UID (например 1000670000) в группе root (GID 0).</text>
+  <text x="30" y="279" font-size="10.5" fill="#222">   → Порт 80/443 запрещён! Слушайте 8080 (в .NET 8+ это уже дефолт: ASPNETCORE_HTTP_PORTS=8080).</text>
+  <text x="30" y="297" font-size="10.5" fill="#222">2. Запись в /app упадет с Permission Denied → пишите временные файлы только в /tmp или emptyDir.</text>
+  <text x="30" y="315" font-size="10.5" fill="#222">3. Реплик &gt; 1 → Data Protection keys &amp; Blazor/SignalR требуют shared storage / Redis Backplane!</text>
+</svg>

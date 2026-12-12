@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="Consolas, monospace">
+  <rect width="760" height="360" fill="#fcfcf7" stroke="#888" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="28" fill="#1a355b"/>
+  <text x="12" y="19" fill="#fff" font-size="13" font-weight="bold">B-Tree Index + Heap Fetch vs Index-Only Scan (PostgreSQL)</text>
+
+  <!-- B-Tree Root -->
+  <rect x="255" y="42" width="250" height="34" fill="#e5ebf3" stroke="#1a355b" stroke-width="1.5"/>
+  <text x="380" y="57" text-anchor="middle" font-size="11" font-weight="bold" fill="#111">ROOT PAGE (depth = 0)</text>
+  <text x="380" y="71" text-anchor="middle" font-size="11" fill="#333">[ &lt; 500 | 500..1500 | &gt;= 1500 ]</text>
+
+  <!-- Arrows Root -> Leaves -->
+  <line x1="310" y1="76" x2="145" y2="112" stroke="#333" stroke-width="1.5"/>
+  <line x1="380" y1="76" x2="380" y2="112" stroke="#cc0000" stroke-width="2"/>
+  <line x1="450" y1="76" x2="615" y2="112" stroke="#333" stroke-width="1.5"/>
+
+  <!-- Leaf Pages -->
+  <rect x="30" y="112" width="220" height="46" fill="#f3f2e8" stroke="#666"/>
+  <text x="140" y="129" text-anchor="middle" font-size="11" font-weight="bold">Leaf Page #1</text>
+  <text x="140" y="146" text-anchor="middle" font-size="10" fill="#444">id=101→(0,4) | id=420→(1,9)</text>
+
+  <rect x="270" y="112" width="220" height="46" fill="#fff4cc" stroke="#cc6600" stroke-width="2"/>
+  <text x="380" y="129" text-anchor="middle" font-size="11" font-weight="bold" fill="#883300">Leaf Page #2 (MATCH!)</text>
+  <text x="380" y="146" text-anchor="middle" font-size="10" fill="#111">id=842→TID(42,7) [+INCLUDE]</text>
+
+  <rect x="510" y="112" width="220" height="46" fill="#f3f2e8" stroke="#666"/>
+  <text x="620" y="129" text-anchor="middle" font-size="11" font-weight="bold">Leaf Page #3</text>
+  <text x="620" y="146" text-anchor="middle" font-size="10" fill="#444">id=1502→(7,1) | id=2900→(9,3)</text>
+
+  <!-- Doubly linked leaf arrows -->
+  <text x="260" y="139" text-anchor="middle" font-size="12" fill="#555">↔</text>
+  <text x="500" y="139" text-anchor="middle" font-size="12" fill="#555">↔</text>
+
+  <!-- Two paths below -->
+  <!-- Path A: Regular Index Scan -->
+  <line x1="330" y1="158" x2="200" y2="196" stroke="#b71c1c" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="30" y="196" width="330" height="72" fill="#fff0f0" stroke="#b71c1c" stroke-width="1.5"/>
+  <text x="42" y="214" font-size="11.5" font-weight="bold" fill="#9c1111">1) Index Scan (Random I/O в Heap)</text>
+  <text x="42" y="232" font-size="10.5" fill="#222">Идём по TID (42,7) в таблицу (Heap)</text>
+  <text x="42" y="247" font-size="10.5" fill="#222">чтобы добрать колонки status, total.</text>
+  <text x="42" y="262" font-size="10" fill="#777">EXPLAIN: Heap Fetches: 1200 (дорого!)</text>
+
+  <!-- Path B: Index Only Scan -->
+  <line x1="430" y1="158" x2="560" y2="196" stroke="#1b7e24" stroke-width="2"/>
+  <rect x="400" y="196" width="330" height="72" fill="#eef8ee" stroke="#1b7e24" stroke-width="1.5"/>
+  <text x="412" y="214" font-size="11.5" font-weight="bold" fill="#165a1d">2) Index-Only Scan (Covering INCLUDE)</text>
+  <text x="412" y="232" font-size="10.5" fill="#222">Все нужные поля уже лежат в Leaf Page!</text>
+  <text x="412" y="247" font-size="10.5" fill="#222">В Heap НЕ ходим (проверка Visibility Map).</text>
+  <text x="412" y="262" font-size="10" fill="#165a1d">EXPLAIN: Heap Fetches: 0 (мгновенно!)</text>
+
+  <!-- EXPLAIN Output Footer -->
+  <rect x="30" y="282" width="700" height="64" fill="#1e1e1e" stroke="#444"/>
+  <text x="42" y="300" font-size="10.5" fill="#9cdcfe">Index Only Scan using idx_orders_cust_inc on orders (actual time=0.02..0.04 rows=12)</text>
+  <text x="42" y="317" font-size="10.5" fill="#ce9178">  Index Cond: (customer_id = 842)   |   Heap Fetches: 0</text>
+  <text x="42" y="334" font-size="10.5" fill="#b5cea8">  Buffers: shared hit=4   ← 4 страницы из RAM (shared_buffers), 0 чтений с диска!</text>
+</svg>

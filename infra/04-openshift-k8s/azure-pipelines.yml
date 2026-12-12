@@ -1,0 +1,99 @@
+# ==============================================================================
+# Эталонный Azure DevOps Pipeline (YAML) для .NET 10 + xUnit + Docker + OpenShift
+# Документация к этому файлу: vault/07-devops/azure-pipelines-yaml.md
+# ==============================================================================
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+variables:
+  - group: 'orders-prod-secrets' # Секреты из Azure DevOps Library (OPENSHIFT_TOKEN, REGISTRY_PWD)
+  - name: DOTNET_VERSION
+    value: '10.0.x'
+  - name: IMAGE_NAME
+    value: 'registry.corp.local/shop/orders-api'
+  - name: NUGET_PACKAGES
+    value: '$(Pipeline.Workspace)/.nuget/packages'
+
+stages:
+  - stage: BuildAndTest
+    displayName: '1. Build & Test (.NET 10)'
+    jobs:
+      - job: BuildTest
+        displayName: 'Build, xUnit & bUnit'
+        steps:
+          - task: UseDotNet@2
+            displayName: 'Install .NET $(DOTNET_VERSION)'
+            inputs:
+              packageType: 'sdk'
+              version: '$(DOTNET_VERSION)'
+
+          # Кэширование NuGet-пакетов по хэшу csproj-файлов ускоряет CI в 3-5 раз
+          - task: Cache@2
+            displayName: 'Cache NuGet packages'
+            inputs:
+              key: 'nuget | "$(Agent.OS)" | **/*.csproj'
+              restoreKeys: |
+                nuget | "$(Agent.OS)"
+              path: '$(NUGET_PACKAGES)'
+
+          - script: dotnet restore examples/LibraryExamples.slnx
+            displayName: 'Restore NuGet'
+
+          - script: dotnet build examples/LibraryExamples.slnx --configuration Release --no-restore
+            displayName: 'Build Solution'
+
+          - script: >
+              dotnet test examples/LibraryExamples.slnx
+              --configuration Release
+              --no-build
+              --logger "trx;LogFileName=test-results.trx"
+            displayName: 'Run Tests'
+
+          # condition: always() — отчёт публикуется даже при падении тестов!
+          - task: PublishTestResults@2
+            displayName: 'Publish xUnit Results'
+            condition: always()
+            inputs:
+              testResultsFormat: 'VSTest'
+              testResultsFiles: '**/test-results.trx'
+              failTaskOnFailedTests: true
+
+  - stage: DeployProd
+    displayName: '2. Build Image & Deploy to OpenShift'
+    dependsOn: BuildAndTest
+    # Деплоим ТОЛЬКО из main, никогда не деплоим с Pull Request!
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/main'))
+    jobs:
+      - deployment: RolloutOpenShift
+        displayName: 'Rollout to OpenShift Prod'
+        environment: 'production' # В Azure DevOps UI на это окружение вешается Manual Approval!
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - script: |
+                    docker build -t $(IMAGE_NAME):$(Build.BuildId) .
+                    docker push $(IMAGE_NAME):$(Build.BuildId)
+                  displayName: 'Build & Push Container Image'
+
+                - script: |
+                    oc login --token="$OC_TOKEN" https://api.ocp.corp.local:6443
+                    oc project shop-prod
+                    oc set image deployment/orders-api orders-api=$(IMAGE_NAME):$(Build.BuildId)
+                    oc rollout status deployment/orders-api --timeout=180s
+                  displayName: 'Update OpenShift Deployment'
+                  # Секретные переменные из Variable Group ОБЯЗАТЕЛЬНО прокидывать через env!
+                  env:
+                    OC_TOKEN: $(OPENSHIFT_TOKEN)

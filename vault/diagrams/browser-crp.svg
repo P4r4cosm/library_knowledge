@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" font-family="Consolas, monospace">
+  <rect width="760" height="320" fill="#fcfcf7" stroke="#888" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="28" fill="#1a355b"/>
+  <text x="12" y="19" fill="#fff" font-size="13" font-weight="bold">Browser Critical Rendering Path (от байтов HTML до пикселей на экране)</text>
+
+  <!-- Step 1a HTML -> DOM -->
+  <rect x="20" y="50" width="110" height="44" fill="#eef4fc" stroke="#1a355b" stroke-width="1.5"/>
+  <text x="75" y="69" text-anchor="middle" font-size="11" font-weight="bold">HTML → DOM</text>
+  <text x="75" y="85" text-anchor="middle" font-size="9.5" fill="#444">Дерево узлов</text>
+
+  <!-- Step 1b CSS -> CSSOM -->
+  <rect x="20" y="122" width="110" height="44" fill="#fff4e0" stroke="#cc6600" stroke-width="1.5"/>
+  <text x="75" y="141" text-anchor="middle" font-size="11" font-weight="bold">CSS → CSSOM</text>
+  <text x="75" y="157" text-anchor="middle" font-size="9.5" fill="#883300">Render-blocking!</text>
+
+  <line x1="130" y1="72" x2="178" y2="104" stroke="#333" stroke-width="1.8"/>
+  <line x1="130" y1="144" x2="178" y2="112" stroke="#333" stroke-width="1.8"/>
+
+  <!-- Render Tree -->
+  <rect x="178" y="84" width="118" height="48" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="237" y="104" text-anchor="middle" font-size="11" font-weight="bold">Render Tree</text>
+  <text x="237" y="120" text-anchor="middle" font-size="9.5" fill="#333">Только видимые</text>
+
+  <line x1="296" y1="108" x2="328" y2="108" stroke="#333" stroke-width="1.8"/>
+  <polygon points="326,103 335,108 326,113" fill="#333"/>
+
+  <!-- Layout / Reflow -->
+  <rect x="335" y="84" width="122" height="48" fill="#fff0f0" stroke="#b71c1c" stroke-width="1.8"/>
+  <text x="396" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#9c1111">Layout (Reflow)</text>
+  <text x="396" y="120" text-anchor="middle" font-size="9.5" fill="#333">Геометрия x,y,w,h</text>
+
+  <line x1="457" y1="108" x2="489" y2="108" stroke="#333" stroke-width="1.8"/>
+  <polygon points="487,103 496,108 487,113" fill="#333"/>
+
+  <!-- Paint -->
+  <rect x="496" y="84" width="104" height="48" fill="#fffce0" stroke="#b38600" stroke-width="1.5"/>
+  <text x="548" y="104" text-anchor="middle" font-size="11" font-weight="bold">Paint</text>
+  <text x="548" y="120" text-anchor="middle" font-size="9.5" fill="#333">Заливка/текст</text>
+
+  <line x1="600" y1="108" x2="626" y2="108" stroke="#333" stroke-width="1.8"/>
+  <polygon points="624,103 633,108 624,113" fill="#333"/>
+
+  <!-- Composite -->
+  <rect x="633" y="84" width="108" height="48" fill="#e8f5e9" stroke="#1b5e20" stroke-width="1.8"/>
+  <text x="687" y="104" text-anchor="middle" font-size="11" font-weight="bold" fill="#1b5e20">Composite</text>
+  <text x="687" y="120" text-anchor="middle" font-size="9.5" fill="#1b5e20">GPU слои!</text>
+
+  <!-- Performance Notes -->
+  <rect x="20" y="190" width="720" height="114" fill="#f3f2e8" stroke="#999"/>
+  <text x="34" y="212" font-size="11.5" font-weight="bold" fill="#1a355b">Почему интерфейс лагает (FPS &lt; 60, бюджет кадра = 16.6 ms):</text>
+  <text x="34" y="234" font-size="10.5" fill="#9c1111">• Изменили width / height / top / font-size → триггерит Layout → Paint → Composite (ДОРОГО!)</text>
+  <text x="34" y="254" font-size="10.5" fill="#995200">• Изменили color / background / box-shadow → пропускает Layout, но делает Paint → Composite</text>
+  <text x="34" y="274" font-size="10.5" fill="#1b5e20">• Изменили transform / opacity → только Composite на GPU (60-120 FPS без рывков!)</text>
+  <text x="34" y="294" font-size="10.5" fill="#222">• Тяжёлый JS (или Blazor WASM sync loop) занимает Main Thread → блокирует Event Loop и Paint!</text>
+</svg>

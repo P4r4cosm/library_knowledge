@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="01-EfCoreAndDapper/EfCoreAndDapper.csproj" />
+  <Project Path="02-TransactionalOutbox/TransactionalOutbox.csproj" />
+  <Project Path="03-DotNetInternals/DotNetInternals.csproj" />
+  <Project Path="04-TestingXunitAndBunit/TestingXunitAndBunit.csproj" />
+  <Project Path="05-BlazorMiniApp/BlazorMiniApp.csproj" />
+</Solution>

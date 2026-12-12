@@ -1,0 +1,65 @@
+# ==============================================================================
+# Стенд 01: PostgreSQL 17 + PgAdmin + MS SQL Server 2022
+# Запуск:  docker compose -f infra/01-databases/docker-compose.yml up -d
+# Остановка (с сохранением данных в volume):
+#          docker compose -f infra/01-databases/docker-compose.yml down
+# Полный сброс БД (удалить volumes):
+#          docker compose -f infra/01-databases/docker-compose.yml down -v
+# ==============================================================================
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: kb-postgres
+    environment:
+      POSTGRES_USER: dev
+      POSTGRES_PASSWORD: devpassword
+      POSTGRES_DB: shop_kb
+    ports:
+      # Пробрасываем на хост: подключайся через Host=localhost;Port=5432;Database=shop_kb;Username=dev;Password=devpassword
+      - "5432:5432"
+    volumes:
+      # Именованный volume — данные переживут пересоздание контейнера
+      - pg_data:/var/lib/postgresql/data
+      # SQL-скрипты в /docker-entrypoint-initdb.d выполняются ОДИН раз при первом старте пустого тома!
+      - ./init-postgres.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+    # Healthcheck позволяет другим сервисам ждать РЕАЛЬНОЙ готовности Postgres (condition: service_healthy)
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dev -d shop_kb"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: kb-pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@local.dev
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      # Веб-UI для просмотра планов EXPLAIN ANALYZE: http://localhost:5050
+      - "5050:80"
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: kb-mssql
+    # Обязательно принять лицензию и задать сложный пароль (заглавная, строчная, цифра, спецсимвол!)
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "DevPassword123!"
+      MSSQL_PID: "Developer" # Developer Edition — бесплатный полный функционал для локальной разработки!
+    ports:
+      # Подключение из SSMS / Rider / .NET: Server=localhost,1433;User Id=sa;Password=DevPassword123!;TrustServerCertificate=True
+      - "1433:1433"
+    volumes:
+      - mssql_data:/var/opt/mssql
+    # Профиль позволяет запускать MS SQL только когда нужен (жрёт ~1-1.5 ГБ RAM):
+    # docker compose -f infra/01-databases/docker-compose.yml --profile mssql up -d
+    profiles: ["mssql"]
+
+volumes:
+  pg_data:
+  mssql_data:

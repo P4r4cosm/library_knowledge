@@ -1,0 +1,29 @@
+# ==============================================================================
+# OpenShift Route (внешний HTTPS-доступ через HAProxy Router)
+# В ванильном Kubernetes вместо Route используется networking.k8s.io/v1 Ingress.
+#
+# ВАЖНО ДЛЯ ASP.NET CORE:
+# Поскольку TLS терминируется на Route (termination: edge), внутрь пода приходит
+# обычный HTTP :8080 с заголовком X-Forwarded-Proto: https.
+# Обязательно включите app.UseForwardedHeaders() в Program.cs!
+# ==============================================================================
+
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: orders-api-route
+  annotations:
+    # Для Blazor Server (SignalR WebSocket) — липкие сессии HAProxy и увеличенный таймаут!
+    haproxy.router.openshift.io/timeout: "60s"
+    haproxy.router.openshift.io/balance: "leastconn"
+spec:
+  host: orders-api.apps.corp.local
+  to:
+    kind: Service
+    name: orders-api
+    weight: 100
+  port:
+    targetPort: http
+  tls:
+    termination: edge
+    insecureEdgeTerminationPolicy: Redirect

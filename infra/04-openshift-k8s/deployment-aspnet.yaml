@@ -1,0 +1,112 @@
+# ==============================================================================
+# Production-ready Deployment + Service для ASP.NET Core (.NET 10)
+# Совместим и с ванильным Kubernetes (kind/k3d), и с OpenShift (SCC restricted-v2)!
+# Применить: kubectl apply -f infra/04-openshift-k8s/deployment-aspnet.yaml
+# ==============================================================================
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: orders-api
+  labels:
+    app: orders-api
+spec:
+  replicas: 2
+  # Zero-downtime RollingUpdate: всегда держим минимум 1 живой под!
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  selector:
+    matchLabels:
+      app: orders-api
+  template:
+    metadata:
+      labels:
+        app: orders-api
+    spec:
+      # Даём ASP.NET Core до 30 сек на завершение текущих HTTP-запросов
+      terminationGracePeriodSeconds: 30
+      containers:
+        - name: orders-api
+          # НИКОГДА не используйте :latest в проде — только неизменяемый тег версии/билда!
+          image: registry.corp.local/shop/orders-api:1.4.2
+          ports:
+            # В .NET 8/9/10 дефолтный порт 8080 (разрешён для non-root и OpenShift random UID!)
+            - name: http
+              containerPort: 8080
+          env:
+            - name: ASPNETCORE_ENVIRONMENT
+              value: "Production"
+            - name: ASPNETCORE_HTTP_PORTS
+              value: "8080"
+            - name: OTEL_EXPORTER_OTLP_ENDPOINT
+              value: "http://otel-collector:4317"
+            # Пароли и строки подключения берём только из Secret, никогда не хардкодим!
+            - name: ConnectionStrings__Default
+              valueFrom:
+                secretKeyRef:
+                  name: orders-api-secrets
+                  key: postgres-connection
+          # Жёсткие требования безопасности (проходят OpenShift restricted-v2 SCC!)
+          # Примечание: НЕ указывайте runAsUser в OpenShift (кластер сам выдаст UID из диапазона проекта)
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            capabilities:
+              drop: ["ALL"]
+          # Разрешаем запись временных файлов только в эфемерный /tmp
+          volumeMounts:
+            - name: tmp-dir
+              mountPath: /tmp
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          # 1. StartupProbe: даёт до 30 сек на прогрев при старте
+          startupProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            failureThreshold: 10
+            periodSeconds: 3
+          # 2. LivenessProbe: проверяет ТОЛЬКО сам процесс (БЕЗ БД!)
+          livenessProbe:
+            httpGet:
+              path: /health/live
+              port: 8080
+            periodSeconds: 10
+            timeoutSeconds: 2
+          # 3. ReadinessProbe: проверяет БД/RabbitMQ — если упало, трафик снимается, под НЕ убивается
+          readinessProbe:
+            httpGet:
+              path: /health/ready
+              port: 8080
+            periodSeconds: 5
+            timeoutSeconds: 2
+          # PreStop: даёт роутеру 5 сек убрать под из балансировки до SIGTERM (ноль 502-х ошибок!)
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sh", "-c", "sleep 5"]
+      volumes:
+        - name: tmp-dir
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: orders-api
+spec:
+  type: ClusterIP
+  selector:
+    app: orders-api
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

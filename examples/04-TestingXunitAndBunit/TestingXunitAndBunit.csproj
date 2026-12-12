@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.12.0" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\01-EfCoreAndDapper\EfCoreAndDapper.csproj" />
+    <ProjectReference Include="..\02-TransactionalOutbox\TransactionalOutbox.csproj" />
+    <ProjectReference Include="..\03-DotNetInternals\DotNetInternals.csproj" />
+    <ProjectReference Include="..\05-BlazorMiniApp\BlazorMiniApp.csproj" />
+  </ItemGroup>
+
+</Project>

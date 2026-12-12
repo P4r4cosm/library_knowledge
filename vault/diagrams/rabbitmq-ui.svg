@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" font-family="Consolas, monospace">
+  <rect width="760" height="390" fill="#ffffff" stroke="#888" stroke-width="1.5"/>
+  <!-- RabbitMQ Management Top Header Mockup -->
+  <rect x="0" y="0" width="760" height="36" fill="#ff6600"/>
+  <text x="14" y="23" fill="#ffffff" font-size="15" font-weight="bold">RabbitMQ Management UI  (localhost:15672)</text>
+  <rect x="440" y="7" width="70" height="22" fill="#d95300"/>
+  <text x="475" y="22" text-anchor="middle" fill="#fff" font-size="11">Overview</text>
+  <rect x="515" y="7" width="76" height="22" fill="#ffffff"/>
+  <text x="553" y="22" text-anchor="middle" fill="#ff6600" font-size="11" font-weight="bold">Exchanges</text>
+  <rect x="596" y="7" width="66" height="22" fill="#d95300"/>
+  <text x="629" y="22" text-anchor="middle" fill="#fff" font-size="11">Queues</text>
+  <rect x="667" y="7" width="80" height="22" fill="#d95300"/>
+  <text x="707" y="22" text-anchor="middle" fill="#fff" font-size="11">Connections</text>
+
+  <!-- Producer -->
+  <rect x="18" y="64" width="128" height="72" fill="#eef4fc" stroke="#1a355b" stroke-width="1.5"/>
+  <text x="82" y="84" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#1a355b">Producer (.NET)</text>
+  <text x="82" y="102" text-anchor="middle" font-size="10" fill="#333">Orders.API</text>
+  <text x="82" y="120" text-anchor="middle" font-size="9.5" fill="#aa3300">rk: "order.paid"</text>
+
+  <line x1="146" y1="100" x2="188" y2="100" stroke="#333" stroke-width="2"/>
+  <polygon points="188,95 198,100 188,105" fill="#333"/>
+
+  <!-- Exchange -->
+  <rect x="198" y="56" width="146" height="88" fill="#fff4e0" stroke="#ff6600" stroke-width="2"/>
+  <text x="271" y="76" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#b84700">Exchange (Topic)</text>
+  <text x="271" y="95" text-anchor="middle" font-size="11" fill="#111">orders.events</text>
+  <text x="271" y="114" text-anchor="middle" font-size="9.5" fill="#555">durable = true</text>
+  <text x="271" y="130" text-anchor="middle" font-size="9.5" fill="#555">НЕ хранит сообщения!</text>
+
+  <!-- Bindings -->
+  <line x1="344" y1="82" x2="438" y2="78" stroke="#1b7e24" stroke-width="1.8"/>
+  <text x="390" y="72" text-anchor="middle" font-size="9.5" fill="#1b7e24" font-weight="bold">order.*</text>
+
+  <line x1="344" y1="118" x2="438" y2="156" stroke="#1a355b" stroke-width="1.8"/>
+  <text x="390" y="150" text-anchor="middle" font-size="9.5" fill="#1a355b" font-weight="bold">#.paid</text>
+
+  <!-- Queue 1 -->
+  <rect x="438" y="52" width="154" height="58" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="515" y="70" text-anchor="middle" font-size="11" font-weight="bold" fill="#145217">q.billing</text>
+  <text x="515" y="86" text-anchor="middle" font-size="9.5" fill="#333">Ready: 4 | Unacked: 2</text>
+  <text x="515" y="101" text-anchor="middle" font-size="9.5" fill="#2e7d32">Quorum Queue + QoS=10</text>
+
+  <!-- Queue 2 -->
+  <rect x="438" y="130" width="154" height="58" fill="#eef4fc" stroke="#1a355b" stroke-width="1.5"/>
+  <text x="515" y="148" text-anchor="middle" font-size="11" font-weight="bold" fill="#1a355b">q.notifications</text>
+  <text x="515" y="164" text-anchor="middle" font-size="9.5" fill="#333">Ready: 0 | Unacked: 1</text>
+  <text x="515" y="179" text-anchor="middle" font-size="9.5" fill="#555">x-dead-letter-exchange</text>
+
+  <!-- Consumers -->
+  <line x1="592" y1="81" x2="626" y2="81" stroke="#2e7d32" stroke-width="1.8"/>
+  <rect x="626" y="57" width="116" height="48" fill="#f5f5ef" stroke="#444"/>
+  <text x="684" y="77" text-anchor="middle" font-size="10.5" font-weight="bold">Billing Worker</text>
+  <text x="684" y="94" text-anchor="middle" font-size="9.5" fill="#1b7e24">BasicAck ✓</text>
+
+  <line x1="592" y1="159" x2="626" y2="159" stroke="#1a355b" stroke-width="1.8"/>
+  <rect x="626" y="135" width="116" height="48" fill="#f5f5ef" stroke="#444"/>
+  <text x="684" y="155" text-anchor="middle" font-size="10.5" font-weight="bold">Email Worker</text>
+  <text x="684" y="172" text-anchor="middle" font-size="9.5" fill="#b71c1c">Nack(requeue:false)</text>
+
+  <!-- DLX / DLQ Path -->
+  <path d="M 515 188 L 515 232 L 410 232" fill="none" stroke="#b71c1c" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <polygon points="412,227 402,232 412,237" fill="#b71c1c"/>
+  <rect x="215" y="210" width="186" height="46" fill="#fff0f0" stroke="#b71c1c" stroke-width="1.5"/>
+  <text x="308" y="229" text-anchor="middle" font-size="11" font-weight="bold" fill="#9c1111">DLX → q.notifications.dlq</text>
+  <text x="308" y="246" text-anchor="middle" font-size="9.5" fill="#333">Сюда падают "ядовитые" письма</text>
+
+  <!-- Queues Table Mockup at bottom -->
+  <rect x="18" y="274" width="724" height="100" fill="#fafafa" stroke="#aaa"/>
+  <rect x="18" y="274" width="724" height="22" fill="#e6e6e6" stroke="#aaa"/>
+  <text x="28" y="289" font-size="10.5" font-weight="bold" fill="#111">Queue Name</text>
+  <text x="210" y="289" font-size="10.5" font-weight="bold" fill="#111">Type</text>
+  <text x="295" y="289" font-size="10.5" font-weight="bold" fill="#111">State</text>
+  <text x="380" y="289" font-size="10.5" font-weight="bold" fill="#111">Ready</text>
+  <text x="455" y="289" font-size="10.5" font-weight="bold" fill="#111">Unacked</text>
+  <text x="550" y="289" font-size="10.5" font-weight="bold" fill="#111">Publish / Ack rate</text>
+
+  <text x="28" y="314" font-size="10.5" fill="#0033aa">q.billing</text>
+  <text x="210" y="314" font-size="10.5">quorum</text>
+  <text x="295" y="314" font-size="10.5" fill="#1b7e24">● running</text>
+  <text x="380" y="314" font-size="10.5">4</text>
+  <text x="455" y="314" font-size="10.5">2</text>
+  <text x="550" y="314" font-size="10.5">142/s  |  142/s</text>
+
+  <text x="28" y="338" font-size="10.5" fill="#0033aa">q.notifications</text>
+  <text x="210" y="338" font-size="10.5">quorum</text>
+  <text x="295" y="338" font-size="10.5" fill="#1b7e24">● running</text>
+  <text x="380" y="338" font-size="10.5">0</text>
+  <text x="455" y="338" font-size="10.5">1</text>
+  <text x="550" y="338" font-size="10.5">85/s   |  84/s</text>
+
+  <text x="28" y="362" font-size="10.5" fill="#b71c1c" font-weight="bold">q.notifications.dlq</text>
+  <text x="210" y="362" font-size="10.5">quorum</text>
+  <text x="295" y="362" font-size="10.5" fill="#cc7700">● idle</text>
+  <text x="380" y="362" font-size="10.5" fill="#b71c1c" font-weight="bold">17  ← АЛЕРТ!</text>
+  <text x="455" y="362" font-size="10.5">0</text>
+  <text x="550" y="362" font-size="10.5">0.2/s  |  0/s</text>
+</svg>
