@@ -60,7 +60,7 @@ app.MapHealthChecks("/health/ready", new HealthCheckOptions { Predicate = r => r
 - Добавьте в манифест `lifecycle.preStop.exec.command: ["sleep", "5"]` (даёт HAProxy 5 секунд убрать под из балансировки!)
 - Задайте `terminationGracePeriodSeconds: 30` — ASP.NET Core аккуратно доработает текущие запросы.
 
-Готовые аннотированные манифесты смотри в `infra/04-openshift-k8s/deployment-aspnet.yaml` и `route-openshift.yaml`.
+Готовые аннотированные манифесты смотри в `infra/04-openshift-k8s/deployment-aspnet.yaml` и `route-openshift.yaml`, а как управлять конфигами для dev/stage/prod — в [[helm-kustomize-configs|Helm vs Kustomize]]. Для масштабирования WebSockets/SignalR на >1 реплику см. [[grpc-and-signalr-backplane|gRPC и SignalR Backplane]].
 
 ## Как потрогать это локально на Windows (без кластера компании)
 

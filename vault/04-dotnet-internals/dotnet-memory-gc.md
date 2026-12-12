@@ -61,7 +61,7 @@ GC не защищает от **логических утечек** (когда 
 5. **Динамически сгенерированные `Assembly` / `XmlSerializer` / `Regex` (без кэша)** в старом коде.
 
 > [!tip] Как искать утечку в контейнере OpenShift
-> Не гадай! Внутри пода запускай официальные утилиты:
+> Не гадай! Внутри пода запускай официальные утилиты (подробный разбор команд — в [[dotnet-production-diagnostics|Диагностике продакшена .NET]]):
 > - `dotnet-counters monitor -p 1` — живые графики GC Heap Size, Gen0/1/2, Allocation Rate.
 > - `dotnet-gcdump collect -p 1` — лёгкий дамп графа управляемых объектов (открывается в Visual Studio / PerfView / Rider и сразу показывает `Retained Size` и `Path to GC Root`!).
 

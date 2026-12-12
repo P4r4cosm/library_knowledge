@@ -26,6 +26,11 @@ jobs:
         with:
           dotnet-version: "10.0.x"
 
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
       - name: Build static site (NET.KB)
         run: dotnet run --project tools/SiteBuilder/SiteBuilder.csproj -- . _site
 

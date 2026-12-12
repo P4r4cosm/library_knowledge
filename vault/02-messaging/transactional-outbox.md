@@ -96,7 +96,7 @@ FOR UPDATE SKIP LOCKED;
 | **Polling (`BackgroundService` + `SKIP LOCKED`)** | Простая инфраструктура (только C# + БД), легко отлаживать и тестировать | Лишние `SELECT` раз в 0.5–2 сек (нагрузка на БД), небольшая задержка |
 | **CDC (Debezium читает WAL Postgres)** | Почти нулевая задержка (миллисекунды), не грузит таблицу `SELECT`-ами | Отдельный сложный компонент (Kafka Connect + Debezium + replication slot в Postgres, за которым надо следить, чтобы WAL не переполнил диск!) |
 
-Для 80% .NET-проектов polling-воркера (или готового EF Core Outbox в MassTransit) хватает с головой. Полный рабочий код лежит в `examples/02-TransactionalOutbox`.
+Для 80% .NET-проектов polling-воркера (или готового EF Core Outbox в [[masstransit-saga-patterns|MassTransit]]) хватает с головой. Полный рабочий код лежит в `examples/02-TransactionalOutbox`.
 
 ## Практическое задание
 

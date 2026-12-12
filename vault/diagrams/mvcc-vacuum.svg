@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" font-family="Consolas, monospace">
+  <rect width="760" height="330" fill="#fcfcf7" stroke="#888" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="28" fill="#2f5f98"/>
+  <text x="12" y="19" fill="#fff" font-size="13" font-weight="bold">PostgreSQL MVCC: почему UPDATE = INSERT + DELETE (Dead Tuples &amp; VACUUM)</text>
+
+  <!-- Step 1: Initial Page -->
+  <rect x="18" y="46" width="215" height="162" fill="#eef4fc" stroke="#2f5f98" stroke-width="1.5"/>
+  <rect x="18" y="46" width="215" height="24" fill="#d3e2f5"/>
+  <text x="125" y="62" text-anchor="middle" font-size="11" font-weight="bold">1. Heap Page #4 (tx=100)</text>
+  <rect x="30" y="82" width="191" height="44" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="40" y="99" font-size="10.5" font-weight="bold" fill="#145217">Tuple v1 (LIVE)</text>
+  <text x="40" y="116" font-size="9.5" fill="#222">xmin=100, xmax=0 | bal=1000</text>
+  <text x="30" y="150" font-size="9.5" fill="#555">Свободное место в 8KB странице</text>
+  <text x="30" y="168" font-size="9.5" fill="#555">Читатели не блокируют писателей!</text>
+
+  <line x1="233" y1="126" x2="263" y2="126" stroke="#333" stroke-width="2"/>
+  <polygon points="261,121 270,126 261,131" fill="#333"/>
+
+  <!-- Step 2: After UPDATE -->
+  <rect x="270" y="46" width="220" height="162" fill="#fffce0" stroke="#cc7700" stroke-width="1.5"/>
+  <rect x="270" y="46" width="220" height="24" fill="#f5e6b3"/>
+  <text x="380" y="62" text-anchor="middle" font-size="11" font-weight="bold">2. UPDATE bal=800 (tx=105)</text>
+  <rect x="282" y="80" width="196" height="44" fill="#fff0f0" stroke="#b71c1c" stroke-dasharray="4,2"/>
+  <text x="290" y="97" font-size="10.5" font-weight="bold" fill="#9c1111">Tuple v1 (DEAD после tx&gt;105)</text>
+  <text x="290" y="114" font-size="9.5" fill="#444">xmin=100, xmax=105 | bal=1000</text>
+
+  <rect x="282" y="134" width="196" height="44" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="290" y="151" font-size="10.5" font-weight="bold" fill="#145217">Tuple v2 (НОВАЯ ВЕРСИЯ)</text>
+  <text x="290" y="168" font-size="9.5" fill="#222">xmin=105, xmax=0  | bal=800</text>
+  <text x="282" y="197" font-size="9" fill="#884400">Старые транзакции (&lt;105) ещё видят v1!</text>
+
+  <line x1="490" y1="126" x2="520" y2="126" stroke="#333" stroke-width="2"/>
+  <polygon points="518,121 527,126 518,131" fill="#333"/>
+
+  <!-- Step 3: After AUTOVACUUM -->
+  <rect x="527" y="46" width="215" height="162" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <rect x="527" y="46" width="215" height="24" fill="#cde8cf"/>
+  <text x="634" y="62" text-anchor="middle" font-size="11" font-weight="bold">3. После AUTOVACUUM</text>
+  <rect x="539" y="80" width="191" height="44" fill="#ffffff" stroke="#888" stroke-dasharray="3,3"/>
+  <text x="634" y="100" text-anchor="middle" font-size="10" fill="#666">[ Свободно для новых INSERT ]</text>
+  <text x="634" y="115" text-anchor="middle" font-size="9" fill="#666">(помечено в Free Space Map)</text>
+
+  <rect x="539" y="134" width="191" height="44" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="547" y="151" font-size="10.5" font-weight="bold" fill="#145217">Tuple v2 (LIVE)</text>
+  <text x="547" y="168" font-size="9.5" fill="#222">xmin=105, xmax=0 | bal=800</text>
+  <text x="539" y="197" font-size="9" fill="#165a1d">OS размер файла НЕ уменьшен!</text>
+
+  <!-- Bottom warning box -->
+  <rect x="18" y="222" width="724" height="92" fill="#fff0f0" stroke="#b71c1c"/>
+  <text x="30" y="242" font-size="11" font-weight="bold" fill="#9c1111">Откуда берётся Table Bloat (раздувание таблицы в 5-10 раз):</text>
+  <text x="30" y="261" font-size="10.2" fill="#222">1. Зависшая транзакция ("idle in transaction" на 4 часа) запрещает VACUUM удалять мёртвые версии!</text>
+  <text x="30" y="279" font-size="10.2" fill="#222">2. Обычный VACUUM освобождает место ВНУТРИ страниц для Postgres, но НЕ возвращает диск ОС.</text>
+  <text x="30" y="297" font-size="10.2" fill="#145217" font-weight="bold">3. VACUUM FULL вешает ACCESS EXCLUSIVE lock (простой!) — в проде сжимайте через pg_repack!</text>
+</svg>

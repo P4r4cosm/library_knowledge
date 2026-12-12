@@ -51,6 +51,38 @@ public sealed class DotNetInternalsTests
         Assert.Equal(150m, AllocationShowcase.CalculateFridayDiscount(1000m, friday));
         Assert.Equal(0m, AllocationShowcase.CalculateFridayDiscount(1000m, monday));
     }
+
+    [Fact]
+    public void SourceGeneratedJsonAndRegex_WorkWithoutReflection()
+    {
+        Assert.True(OrderCodeValidator.IsValid("ORD-004219"));
+        Assert.False(OrderCodeValidator.IsValid("ORD-42"));
+
+        var json = OrderCodeValidator.SerializeZeroReflection(new AuditRecord(Guid.Empty, "Paid", 750m));
+        Assert.Contains("\"action\":\"Paid\"", json);
+        Assert.Contains("\"amount\":750", json);
+    }
+
+    [Fact]
+    public async Task BoundedChannelQueue_DrainsAllBufferedEventsOnGracefulShutdown()
+    {
+        var queue = new BoundedAuditQueue(capacity: 10);
+        var handled = new List<string>();
+
+        var consumerTask = queue.DrainAsync(rec =>
+        {
+            handled.Add(rec.Action);
+            return Task.CompletedTask;
+        });
+
+        await queue.EnqueueAsync(new AuditRecord(Guid.CreateVersion7(), "Created", 100));
+        await queue.EnqueueAsync(new AuditRecord(Guid.CreateVersion7(), "Paid", 100));
+        queue.CompleteForShutdown(); // Имитируем Graceful Shutdown (SIGTERM)
+
+        int count = await consumerTask;
+        Assert.Equal(2, count);
+        Assert.Equal(["Created", "Paid"], handled);
+    }
 }
 
 public sealed class EfCoreTrackingTests
@@ -76,6 +108,51 @@ public sealed class EfCoreTrackingTests
         Assert.Single(dtos);
         Assert.Equal("a@b.ru", dtos[0].CustomerEmail);
         Assert.Empty(db.ChangeTracker.Entries());
+    }
+
+    [Fact]
+    public async Task KeysetPagination_IteratesAllPagesWithoutDuplicatesOrGaps()
+    {
+        var opts = new DbContextOptionsBuilder<ShopDbContext>()
+            .UseInMemoryDatabase("keyset-db-" + Guid.NewGuid())
+            .Options;
+
+        var baseTime = new DateTime(2026, 12, 1, 12, 0, 0, DateTimeKind.Utc);
+        await using (var seed = new ShopDbContext(opts))
+        {
+            seed.Customers.Add(new Customer { Id = 1, Email = "k@b.ru", NormalizedEmail = "K@B.RU" });
+            for (int i = 0; i < 7; i++)
+            {
+                // Специально делаем одинаковый CreatedAt у части заказов, чтобы проверить tie-breaker по Id!
+                seed.Orders.Add(new Order
+                {
+                    Id = Guid.CreateVersion7(),
+                    CustomerId = 1,
+                    Total = 100 + i,
+                    Status = OrderStatus.Paid,
+                    CreatedAt = baseTime.AddMinutes(i / 2)
+                });
+            }
+            await seed.SaveChangesAsync();
+        }
+
+        await using var db = new ShopDbContext(opts);
+        var queries = new OrderQueries(db);
+
+        var collected = new List<Guid>();
+        KeysetCursor? cursor = null;
+        int pages = 0;
+        do
+        {
+            var page = await queries.GetKeysetPageAsync(cursor, pageSize: 3);
+            collected.AddRange(page.Items.Select(x => x.Id));
+            cursor = page.NextCursor;
+            pages++;
+        } while (cursor is not null);
+
+        Assert.Equal(3, pages); // 3 + 3 + 1 = 7 записей
+        Assert.Equal(7, collected.Count);
+        Assert.Equal(7, collected.Distinct().Count()); // 0 дублей!
     }
 }
 

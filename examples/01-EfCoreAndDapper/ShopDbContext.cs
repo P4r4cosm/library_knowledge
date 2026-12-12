@@ -26,6 +26,10 @@ public sealed class Order
 
 public sealed record OrderSummaryDto(Guid Id, decimal Total, string CustomerEmail);
 
+public sealed record KeysetCursor(DateTime CreatedAt, Guid Id);
+
+public sealed record KeysetPage<T>(IReadOnlyList<T> Items, KeysetCursor? NextCursor, bool HasMore);
+
 public sealed class ShopDbContext(DbContextOptions<ShopDbContext> options) : DbContext(options)
 {
     public DbSet<Customer> Customers => Set<Customer>();
@@ -65,6 +69,42 @@ public sealed class OrderQueries(ShopDbContext db)
             .OrderByDescending(o => o.CreatedAt)
             .Select(o => new OrderSummaryDto(o.Id, o.Total, o.Customer.Email))
             .ToListAsync(ct);
+
+    /// <summary>
+    /// Keyset (Cursor) Pagination: O(log N) через B-Tree индекс без OFFSET и без дорогого COUNT(*).
+    /// Берём pageSize + 1 строк, чтобы определить HasMore за один запрос!
+    /// </summary>
+    public async Task<KeysetPage<OrderSummaryDto>> GetKeysetPageAsync(
+        KeysetCursor? after,
+        int pageSize,
+        CancellationToken ct = default)
+    {
+        var query = db.Orders.AsNoTracking();
+
+        if (after is not null)
+        {
+            query = query.Where(o =>
+                o.CreatedAt < after.CreatedAt ||
+                (o.CreatedAt == after.CreatedAt && o.Id.CompareTo(after.Id) < 0));
+        }
+
+        var rows = await query
+            .OrderByDescending(o => o.CreatedAt)
+            .ThenByDescending(o => o.Id)
+            .Take(pageSize + 1)
+            .Select(o => new { o.Id, o.CreatedAt, o.Total, CustomerEmail = o.Customer.Email })
+            .ToListAsync(ct);
+
+        bool hasMore = rows.Count > pageSize;
+        if (hasMore) rows.RemoveAt(rows.Count - 1);
+
+        var items = rows.Select(r => new OrderSummaryDto(r.Id, r.Total, r.CustomerEmail)).ToList();
+        var nextCursor = hasMore && rows.Count > 0
+            ? new KeysetCursor(rows[^1].CreatedAt, rows[^1].Id)
+            : null;
+
+        return new KeysetPage<OrderSummaryDto>(items, nextCursor, hasMore);
+    }
 
     /// <summary>
     /// Пример сложного аналитического SQL через Dapper (работает на реальном PostgreSQL / MS SQL).

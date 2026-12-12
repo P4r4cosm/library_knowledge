@@ -90,6 +90,8 @@ activity?.SetTag("customer.tier", customer.Tier);
 > 1. **Логирование PII / секретов:** никогда не логируйте `Authorization`, пароли, номера карт и полные JWT-токены (см. [[auth-oidc-bff|OAuth/OIDC]]).
 > 2. **Разрыв трейса в [[rabbitmq-architecture|RabbitMQ]] / [[transactional-outbox|Outbox]]:** HTTP-трейсы передаются сами (`HttpClient` добавляет `traceparent`), а при записи в таблицу `outbox_messages` контекст теряется! Сохраняйте `Activity.Current?.Id` в колонку `trace_parent` таблицы Outbox и восстанавливайте `ActivityContext.Parse(traceParent, null)` в воркере — получите сквозной трейс от HTTP до консьюмера!
 
+**См. также:** [[otel-collector-sampling-tempo|OpenTelemetry Collector, Tail Sampling и Tempo]], [[loki-vs-elasticsearch|Loki vs Elasticsearch]], [[prometheus-grafana|Prometheus и Grafana]].
+
 ## Практическое задание
 
 > [!practice] Задача (инфраструктура OTel Collector + Grafana + Loki + Prometheus лежит в `infra/03-observability/`)

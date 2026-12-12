@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" font-family="Consolas, monospace">
+  <rect width="760" height="310" fill="#fcfcf7" stroke="#888" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="28" fill="#1a355b"/>
+  <text x="12" y="19" fill="#fff" font-size="13" font-weight="bold">ASP.NET Core Middleware Pipeline — правильный порядок регистрации!</text>
+
+  <!-- Request flow top arrow -->
+  <text x="20" y="50" font-size="11" font-weight="bold" fill="#1a355b">HTTP Request ───────────────────────────────────────────────────────────────────────────►</text>
+
+  <!-- Boxes -->
+  <rect x="18" y="62" width="112" height="106" fill="#fff0f0" stroke="#b71c1c" stroke-width="1.5"/>
+  <text x="74" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#9c1111">1. Exception</text>
+  <text x="74" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#9c1111">Handler</text>
+  <text x="74" y="118" text-anchor="middle" font-size="9" fill="#333">IExceptionHandler</text>
+  <text x="74" y="133" text-anchor="middle" font-size="9" fill="#333">→ ProblemDetails</text>
+  <text x="74" y="148" text-anchor="middle" font-size="9" fill="#333">RFC 9457</text>
+
+  <line x1="130" y1="115" x2="144" y2="115" stroke="#333" stroke-width="1.8"/>
+
+  <rect x="144" y="62" width="106" height="106" fill="#eef4fc" stroke="#1a355b" stroke-width="1.5"/>
+  <text x="197" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a355b">2. Forwarded</text>
+  <text x="197" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#1a355b">&amp; CORS</text>
+  <text x="197" y="118" text-anchor="middle" font-size="9" fill="#333">X-Forwarded-*</text>
+  <text x="197" y="133" text-anchor="middle" font-size="9" fill="#333">(OpenShift Route)</text>
+  <text x="197" y="148" text-anchor="middle" font-size="9" fill="#333">UseCors()</text>
+
+  <line x1="250" y1="115" x2="264" y2="115" stroke="#333" stroke-width="1.8"/>
+
+  <rect x="264" y="62" width="106" height="106" fill="#fffce0" stroke="#cc7700" stroke-width="1.5"/>
+  <text x="317" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#8f4700">3. AuthN &amp;</text>
+  <text x="317" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#8f4700">AuthZ</text>
+  <text x="317" y="118" text-anchor="middle" font-size="9" fill="#333">UseAuthentication</text>
+  <text x="317" y="133" text-anchor="middle" font-size="9" fill="#333">UseAuthorization</text>
+  <text x="317" y="148" text-anchor="middle" font-size="9" fill="#9c1111">(строго ДО!)</text>
+
+  <line x1="370" y1="115" x2="384" y2="115" stroke="#333" stroke-width="1.8"/>
+
+  <rect x="384" y="62" width="110" height="106" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <text x="439" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#145217">4. RateLimit</text>
+  <text x="439" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#145217">&amp; OutputCache</text>
+  <text x="439" y="118" text-anchor="middle" font-size="9" fill="#333">429 TooManyReq</text>
+  <text x="439" y="133" text-anchor="middle" font-size="9" fill="#333">По UserId/IP</text>
+  <text x="439" y="148" text-anchor="middle" font-size="9" fill="#333">Короткий возврат</text>
+
+  <line x1="494" y1="115" x2="508" y2="115" stroke="#333" stroke-width="1.8"/>
+
+  <rect x="508" y="62" width="106" height="106" fill="#f3eefc" stroke="#512bd4" stroke-width="1.5"/>
+  <text x="561" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#512bd4">5. Endpoint</text>
+  <text x="561" y="96" text-anchor="middle" font-size="10" font-weight="bold" fill="#512bd4">Filters</text>
+  <text x="561" y="118" text-anchor="middle" font-size="9" fill="#333">Валидация DTO</text>
+  <text x="561" y="133" text-anchor="middle" font-size="9" fill="#333">Аудит/Idempotency</text>
+  <text x="561" y="148" text-anchor="middle" font-size="9" fill="#333">TypedResults</text>
+
+  <line x1="614" y1="115" x2="628" y2="115" stroke="#333" stroke-width="1.8"/>
+
+  <rect x="628" y="62" width="114" height="106" fill="#1a355b" stroke="#000" stroke-width="1.5"/>
+  <text x="685" y="95" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">6. Handler</text>
+  <text x="685" y="115" text-anchor="middle" font-size="9.5" fill="#cfe2ff">Minimal API</text>
+  <text x="685" y="132" text-anchor="middle" font-size="9.5" fill="#cfe2ff">или Controller</text>
+  <text x="685" y="149" text-anchor="middle" font-size="9.5" fill="#9eff9e">EF Core / Dapper</text>
+
+  <!-- Response flow bottom arrow -->
+  <text x="20" y="192" font-size="11" font-weight="bold" fill="#1b7e24">◄────────────────────────────────────────────────────────────────────────── HTTP Response</text>
+
+  <!-- Rules box -->
+  <rect x="18" y="208" width="724" height="88" fill="#f3f2e8" stroke="#888"/>
+  <text x="30" y="228" font-size="10.8" font-weight="bold" fill="#1a355b">Почему порядок критичен (частые баги в проде):</text>
+  <text x="30" y="247" font-size="10" fill="#222">• UseExceptionHandler() в конце → исключения в Auth/RateLimiter вернутся сырым 500 без ProblemDetails!</text>
+  <text x="30" y="265" font-size="10" fill="#222">• UseAuthorization() ДО UseAuthentication() → всегда 401 Unauthorized, пользователь ещё не распознан!</text>
+  <text x="30" y="283" font-size="10" fill="#222">• UseRateLimiter() ДО UseAuthentication() → нельзя лимитировать по UserId / TenantId (только по IP)!</text>
+</svg>

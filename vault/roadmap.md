@@ -21,40 +21,40 @@ short_title: "Роадмап"
 - [x] [[dapper-vs-ef-core|Dapper vs EF Core: когда писать голый SQL]]
 - [x] [[sql-indexes-internals|Индексы в PostgreSQL и MS SQL: B-Tree, Heap/Clustered, INCLUDE, EXPLAIN]]
 - [x] [[sql-views-matviews-triggers|Views, Materialized Views, Триггеры и T-SQL vs PL/pgSQL]]
-- [ ] Уровни изоляции транзакций, MVCC в Postgres vs блокировки в MS SQL (Read Committed Snapshot)
-- [ ] Партиционирование таблиц, VACUUM / Autovacuum и bloat в PostgreSQL
-- [ ] Keyset (Cursor) Pagination vs OFFSET/LIMIT на миллионах строк
+- [x] [[sql-isolation-mvcc-rcsi|Уровни изоляции транзакций, MVCC в Postgres vs блокировки в MS SQL (RCSI)]]
+- [x] [[postgres-vacuum-bloat-partitioning|Партиционирование таблиц, VACUUM / Autovacuum и bloat в PostgreSQL]]
+- [x] [[sql-keyset-pagination|Keyset (Cursor) Pagination vs OFFSET/LIMIT на миллионах строк]]
 
 ## 02. Брокеры сообщений и Event-Driven
 - [x] [[rabbitmq-architecture|RabbitMQ: Exchanges, Bindings, QoS (Prefetch), Ack/Nack и DLX/DLQ]]
 - [x] [[transactional-outbox|Transactional Outbox & Inbox: надёжная доставка без 2PC]]
 - [x] [[kafka-fundamentals|Apache Kafka: Partitions, Consumer Groups, Offsets и отличия от RabbitMQ]]
-- [ ] MassTransit / Wolverine в .NET: топологии, Saga State Machine и Scheduled Redelivery
+- [x] [[masstransit-saga-patterns|MassTransit / Wolverine в .NET: топологии, Saga State Machine и Scheduled Redelivery]]
 - [ ] Schema Registry (Avro/Protobuf) и версионирование контрактов событий
 
 ## 03. Логирование, метрики и трассировка
 - [x] [[opentelemetry-dotnet|OpenTelemetry + Serilog в .NET: Logs, Metrics, Traces и Correlation]]
 - [x] [[loki-vs-elasticsearch|Grafana Loki vs Elasticsearch (ELK): архитектура, цена и запросы]]
 - [x] [[prometheus-grafana|Prometheus, PromQL, RED/USE метрики и дашборды Grafana]]
-- [ ] OpenTelemetry Collector, Sampling (Head vs Tail) и распределённый трейсинг в Tempo/Jaeger
+- [x] [[otel-collector-sampling-tempo|OpenTelemetry Collector, Sampling (Head vs Tail) и распределённый трейсинг в Tempo/Jaeger]]
 
 ## 04. Низкоуровневый C# и .NET Runtime
 - [x] [[dotnet-memory-gc|Память в .NET: Stack/Heap, Boxing, GC Gen0/1/2, LOH/POH и утечки]]
 - [x] [[span-memory-allocations|Zero-Allocation C#: Span, Memory, ArrayPool и stackalloc]]
 - [x] [[ienumerable-materialization|Материализация: IEnumerable vs IQueryable, множественная итерация и IAsyncEnumerable]]
 - [x] [[async-await-internals|async/await под капотом: State Machine, ThreadPool, ValueTask и CancellationToken]]
-- [ ] Диагностика продакшена: `dotnet-counters`, `dotnet-dump`, `dotnet-gcdump`, `dotnet-trace`
-- [ ] BenchmarkDotNet: как правильно мерить перформанс и не обмануть себя
-- [ ] Source Generators и Native AOT в .NET 9/10
+- [x] [[dotnet-production-diagnostics|Диагностика продакшена: dotnet-counters, dotnet-dump, dotnet-gcdump, dotnet-trace]]
+- [x] [[benchmarkdotnet-perf|BenchmarkDotNet: как правильно мерить перформанс и не обмануть себя]]
+- [x] [[source-generators-native-aot|Source Generators и Native AOT в .NET 9/10]]
 
 ## 05. Backend и ASP.NET Core
 - [x] [[di-lifetimes-captive-dependency|DI Lifetimes, Captive Dependency, IServiceScopeFactory и Keyed Services]]
 - [x] [[httpclient-resilience|HttpClient, Sockets Exhaustion, DNS Rotation и Polly v8 Resilience]]
 - [x] [[caching-hybridcache-redis|Кэширование: HybridCache (.NET 9/10), Redis и защита от Cache Stampede]]
 - [x] [[auth-oidc-bff|OAuth 2.0, OIDC, JWT vs Cookies и паттерн BFF для Blazor/SPA]]
-- [ ] Middleware Pipeline, Minimal APIs vs Controllers, Filters и ProblemDetails (RFC 9457)
-- [ ] gRPC и SignalR (WebSockets + Redis Backplane для нескольких реплик)
-- [ ] Rate Limiting, Output Caching и Graceful Shutdown (`Channel<T>` + `BackgroundService`)
+- [x] [[aspnet-middleware-problemdetails|Middleware Pipeline, Minimal APIs vs Controllers, Filters и ProblemDetails (RFC 9457)]]
+- [x] [[grpc-and-signalr-backplane|gRPC и SignalR (WebSockets + Redis Backplane для нескольких реплик)]]
+- [x] [[ratelimiting-channels-shutdown|Rate Limiting, Output Caching, Channel<T> и Graceful Shutdown]]
 
 ## 06. Frontend, Browser, Blazor и MAUI
 - [x] [[browser-rendering-pipeline|Устройство браузера: Event Loop, DOM/CSSOM, Reflow/Repaint, CORS, Cookies]]
@@ -67,8 +67,8 @@ short_title: "Роадмап"
 - [x] [[docker-for-dotnet|Docker для .NET: Multi-stage, Chiseled образы, кэш слоёв и Compose]]
 - [x] [[openshift-kubernetes|Kubernetes и OpenShift: Probes, Routes, SCC (random UID!) и локальный запуск]]
 - [x] [[azure-pipelines-yaml|Azure Pipelines YAML: Stages, Templates, кэширование и деплой]]
-- [ ] .NET Aspire как локальный оркестратор сервисов, БД и телеметрии
-- [ ] Helm Charts и Kustomize для управления конфигами dev/stage/prod
+- [x] [[dotnet-aspire-orchestration|.NET Aspire как локальный оркестратор сервисов, БД и телеметрии]]
+- [x] [[helm-kustomize-configs|Helm Charts и Kustomize для управления конфигами dev/stage/prod]]
 
 ## 08. Тестирование
 - [x] [[testing-xunit-testcontainers|Unit vs Integration тесты: xUnit, WebApplicationFactory и Testcontainers]]

@@ -109,3 +109,5 @@ CREATE INDEX CONCURRENTLY idx_outbox_pending
 ```
 Он содержит только 200 актуальных строк, мгновенно отдаёт их уже отсортированными по `created_at` без `Sort` узла, и практически не тормозит вставки.
 </details>
+
+**См. также:** [[sql-keyset-pagination|Keyset-пагинация по B-Tree]], [[postgres-vacuum-bloat-partitioning|VACUUM, Bloat и партиционирование]], [[sql-isolation-mvcc-rcsi|MVCC и уровни изоляции]].
