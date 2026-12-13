@@ -5,39 +5,41 @@
   const THEME_KEY = "netkb_theme_v1";
   const rootPrefix = document.documentElement.dataset.rootPrefix || "";
 
-  // ---------------- Theme Switcher (Light / Dark) ----------------
+  // ---------------- Theme Switcher (8 Classic & Eye-Searing Retro Themes) ----------------
+  const VALID_THEMES = ["paper", "dark", "win95", "borland", "matrix", "amber", "geocities", "hotdog"];
+
   function getPreferredTheme() {
     try {
-      const saved = localStorage.getItem(THEME_KEY);
-      if (saved === "light" || saved === "dark") return saved;
+      let saved = localStorage.getItem(THEME_KEY);
+      if (saved === "light") saved = "paper";
+      if (VALID_THEMES.includes(saved)) return saved;
     } catch {}
     return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
       ? "dark"
-      : "light";
+      : "paper";
   }
 
   const themeListeners = [];
 
   function applyTheme(theme) {
+    if (!VALID_THEMES.includes(theme)) theme = "paper";
     document.documentElement.dataset.theme = theme;
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {}
-    const btn = document.getElementById("theme-toggle-btn");
-    if (btn) {
-      btn.textContent = theme === "dark" ? "[ ☀ Светлая ]" : "[ ☾ Тёмная ]";
-      btn.title = theme === "dark" ? "Переключить на светлую тему" : "Переключить на тёмную тему";
+    const sel = document.getElementById("theme-select");
+    if (sel && sel.value !== theme) {
+      sel.value = theme;
     }
     themeListeners.forEach((fn) => fn(theme));
   }
 
   applyTheme(getPreferredTheme());
 
-  const themeBtn = document.getElementById("theme-toggle-btn");
-  if (themeBtn) {
-    themeBtn.addEventListener("click", () => {
-      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
-      applyTheme(current === "dark" ? "light" : "dark");
+  const themeSelect = document.getElementById("theme-select");
+  if (themeSelect) {
+    themeSelect.addEventListener("change", () => {
+      applyTheme(themeSelect.value);
     });
   }
 

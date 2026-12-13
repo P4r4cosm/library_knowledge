@@ -494,7 +494,16 @@ class Program
                 <a href="{rootPrefix}graph.html">[ Граф ]</a>
                 <a href="{rootPrefix}roadmap.html" class="hide-mobile">[ Карта тем ]</a>
                 <button type="button" id="random-note-btn" class="hide-mobile" title="Случайная статья">[ Случайная ]</button>
-                <button type="button" id="theme-toggle-btn" title="Переключить тему">[ ☾ Тёмная ]</button>
+                <select id="theme-select" aria-label="Выбор темы оформления" title="Выбор темы оформления">
+                  <option value="paper">Тема: Бумага 1999</option>
+                  <option value="dark">Тема: Тёмная</option>
+                  <option value="win95">Тема: Win95 / MSDN</option>
+                  <option value="borland">Тема: Turbo Pascal</option>
+                  <option value="matrix">Тема: Хакер 1998 CRT</option>
+                  <option value="amber">Тема: Янтарный CRT</option>
+                  <option value="geocities">Тема: Narod.ru 2001</option>
+                  <option value="hotdog">Тема: Hotdog Stand</option>
+                </select>
                 <button type="button" data-open-search title="Поиск (Ctrl+K)">[ Поиск ]</button>
               </nav>
             </header>
@@ -532,8 +541,10 @@ class Program
               <script>
                 (function () {
                   try {
+                    var valid = ['paper','dark','win95','borland','matrix','amber','geocities','hotdog'];
                     var t = localStorage.getItem('netkb_theme_v1');
-                    if (!t) t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+                    if (t === 'light') t = 'paper';
+                    if (valid.indexOf(t) < 0) t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'paper';
                     document.documentElement.dataset.theme = t;
                   } catch (e) { }
                 })();

@@ -1,111 +1,136 @@
 /* ==========================================================================
-   NET.KB — Classic Technical Reference Handbook (Light & Dark Themes)
-   Crisp typography, clear borders, mobile-friendly reading, zero bloat.
+   NET.KB — Old-Web Technical Handbook
+   8 Authentic Retro & Programmer Themes + Classic Serif / Monospace Typography
    ========================================================================== */
 
 :root {
   color-scheme: light dark;
 
-  --bg-outer: #e4e3da;
-  --bg-page: #fdfdf8;
-  --bg-sidebar: #f1f0e6;
-  --bg-surface: #f5f5ec;
-  --bg-surface-alt: #ecebe1;
-  --bg-code: #f6f6f0;
-  --bg-code-bar: #e3e2d8;
-  --bg-header: #1a355b;
-  --bg-header-dark: #10233e;
-  --bg-header-hover: #2c528c;
-  --header-accent: #d4a017;
+  /* Default theme: "paper" — Classic 1999 Web / Academic CS Document */
+  --bg-outer: #dcdad0;
+  --bg-page: #fdfdf6;
+  --bg-sidebar: #eeede2;
+  --bg-surface: #f4f3e8;
+  --bg-surface-alt: #e6e4d6;
+  --bg-code: #f7f7ef;
+  --bg-code-bar: #dfddd0;
+  --bg-header: #002b66;
+  --bg-header-dark: #001c45;
+  --bg-header-hover: #14478f;
+  --header-text: #ffffff;
+  --header-sub: #c4d8f7;
+  --header-accent: #cc9900;
 
-  --text-main: #1b1b18;
-  --text-heading: #112440;
-  --text-muted: #57564d;
-  --border-dark: #888679;
-  --border-light: #c8c6b8;
+  --text-main: #111111;
+  --text-heading: #001a44;
+  --text-muted: #525046;
+  --border-dark: #7a786c;
+  --border-light: #bdbba9;
+  --btn-bg: #e5e3d6;
+  --btn-text: #111111;
 
-  --link: #0033aa;
+  --link: #0000ee;
   --link-visited: #551a8b;
-  --link-hover: #bb0000;
-  --link-hover-bg: #fff6c8;
+  --link-hover: #cc0000;
+  --link-hover-bg: #ffff99;
 
-  --inline-code-bg: #efeee6;
-  --inline-code-border: #d5d3c6;
-  --inline-code-text: #8f1d1d;
+  --inline-code-bg: #eceae0;
+  --inline-code-border: #c5c3b4;
+  --inline-code-text: #880000;
 
   --table-bg: #ffffff;
-  --table-head-bg: #e5ebf3;
-  --table-head-text: #122845;
-  --table-stripe: #fafaf4;
+  --table-head-bg: #dde5f0;
+  --table-head-text: #001a44;
+  --table-stripe: #f7f6ee;
 
   --stamp-bg: #ffffff;
-  --stamp-border: #b5b5aa;
-  --stamp-shadow: #c7c5b8;
-  --stamp-text: #111111;
+  --stamp-border: #999990;
+  --stamp-shadow: #b5b3a6;
+  --stamp-text: #000000;
 
-  --callout-prob-bg: #fff1f0;
-  --callout-prob-border: #d49090;
+  --callout-prob-bg: #fff0ee;
+  --callout-prob-border: #cc7a7a;
   --callout-prob-accent: #b71c1c;
-  --callout-prob-title: #9c1111;
+  --callout-prob-title: #990000;
 
-  --callout-warn-bg: #fffce0;
-  --callout-warn-border: #ccb966;
-  --callout-warn-accent: #cc7000;
-  --callout-warn-title: #995200;
+  --callout-warn-bg: #ffffd0;
+  --callout-warn-border: #c2b04e;
+  --callout-warn-accent: #b86000;
+  --callout-warn-title: #884400;
 
-  --callout-prac-bg: #edf3fc;
+  --callout-prac-bg: #ebf2ff;
   --callout-prac-border: #4a72b0;
-  --callout-prac-accent: #1a355b;
-  --callout-prac-title: #153666;
+  --callout-prac-accent: #003388;
+  --callout-prac-title: #002b66;
 
-  --callout-tip-bg: #eef7ee;
-  --callout-tip-border: #8bb88b;
-  --callout-tip-accent: #2e7d32;
-  --callout-tip-title: #1b5e20;
+  --callout-tip-bg: #ebf7eb;
+  --callout-tip-border: #76ad76;
+  --callout-tip-accent: #1e6e22;
+  --callout-tip-title: #135216;
 
-  /* Graph canvas palette (read dynamically by site.js!) */
-  --graph-bg: #fafaf5;
-  --graph-dot: #dcdad0;
-  --graph-edge: rgba(95, 95, 88, 0.34);
-  --graph-edge-dim: rgba(120, 120, 110, 0.10);
-  --graph-edge-active: #c62828;
-  --graph-label: #1c1c18;
-  --graph-label-bg: rgba(250, 250, 245, 0.88);
+  /* Syntax highlighting tokens */
+  --hl-base: #111111;
+  --hl-kw: #0000cc;
+  --hl-type: #006677;
+  --hl-fn: #663300;
+  --hl-str: #a31515;
+  --hl-num: #098658;
+  --hl-cmt: #007000;
+  --hl-meta: #770088;
+
+  /* Graph canvas palette */
+  --graph-bg: #fafaf2;
+  --graph-dot: #d6d4c6;
+  --graph-edge: rgba(80, 80, 74, 0.36);
+  --graph-edge-dim: rgba(110, 110, 100, 0.10);
+  --graph-edge-active: #cc0000;
+  --graph-label: #111111;
+  --graph-label-bg: rgba(250, 250, 242, 0.90);
   --graph-node-stroke: #ffffff;
-  --graph-node-focus: #111111;
+  --graph-node-focus: #000000;
   --graph-read-ring: #1b8a24;
 
-  --font-sans: Verdana, "Segoe UI", Tahoma, Arial, sans-serif;
-  --font-serif: Georgia, "Times New Roman", serif;
-  --font-mono: Consolas, "Courier New", monospace;
+  /* Classic old-web typography: genuine serif for reading + classic Courier monospace */
+  --font-body: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
+  --font-heading: "Times New Roman", Times, Georgia, serif;
+  --font-ui: "Courier New", Courier, "Lucida Console", Consolas, monospace;
+  --font-mono: "Courier New", Courier, Consolas, monospace;
+  --body-size: 16.5px;
+  --body-line: 1.56;
+  --scanline-opacity: 0;
+  --diagram-filter: none;
 }
 
-/* ==================== DARK THEME (RETRO TERMINAL / CLASSIC DARK WIKI) ==================== */
+/* ==================== 2. DARK (Ночной терминал — спокойная тёмная) ==================== */
 html[data-theme="dark"] {
   --bg-outer: #111214;
   --bg-page: #181a1e;
-  --bg-sidebar: #14161a;
+  --bg-sidebar: #131518;
   --bg-surface: #202329;
-  --bg-surface-alt: #262a31;
-  --bg-code: #14161b;
-  --bg-code-bar: #232730;
-  --bg-header: #0f1b2d;
-  --bg-header-dark: #16263d;
+  --bg-surface-alt: #272b33;
+  --bg-code: #121418;
+  --bg-code-bar: #22262f;
+  --bg-header: #0d1a2c;
+  --bg-header-dark: #15263d;
   --bg-header-hover: #254066;
+  --header-text: #f0f0e8;
+  --header-sub: #9cb9de;
   --header-accent: #c99a2e;
 
-  --text-main: #dcdcd2;
-  --text-heading: #ecece3;
-  --text-muted: #98988d;
-  --border-dark: #44474f;
+  --text-main: #d8d8ce;
+  --text-heading: #eeeee4;
+  --text-muted: #96968b;
+  --border-dark: #454850;
   --border-light: #31343b;
+  --btn-bg: #262a33;
+  --btn-text: #e2e2d8;
 
   --link: #7db4ff;
   --link-visited: #c19bf5;
   --link-hover: #ff9c6e;
-  --link-hover-bg: rgba(255, 224, 130, 0.12);
+  --link-hover-bg: rgba(255, 224, 130, 0.14);
 
-  --inline-code-bg: #252830;
+  --inline-code-bg: #242830;
   --inline-code-border: #3a3f4a;
   --inline-code-text: #f39c88;
 
@@ -139,18 +164,585 @@ html[data-theme="dark"] {
   --callout-tip-accent: #4caf50;
   --callout-tip-title: #8be090;
 
-  --graph-bg: #14161a;
+  --hl-base: #d8d8d0;
+  --hl-kw: #6cb6ff;
+  --hl-type: #56d4c0;
+  --hl-fn: #e5d88b;
+  --hl-str: #e09675;
+  --hl-num: #b5cea8;
+  --hl-cmt: #7ea870;
+  --hl-meta: #c594f5;
+
+  --graph-bg: #131518;
   --graph-dot: #262a33;
   --graph-edge: rgba(155, 165, 185, 0.28);
   --graph-edge-dim: rgba(130, 140, 160, 0.08);
   --graph-edge-active: #ff7043;
   --graph-label: #e4e4dc;
-  --graph-label-bg: rgba(20, 22, 26, 0.86);
-  --graph-node-stroke: #14161a;
+  --graph-label-bg: rgba(19, 21, 24, 0.88);
+  --graph-node-stroke: #131518;
   --graph-node-focus: #ffffff;
   --graph-read-ring: #52d15b;
+
+  --diagram-filter: brightness(0.90) contrast(1.05);
 }
 
+/* ==================== 3. WIN95 / MSDN 98 (Серый #C0C0C0 с 3D-рамками) ==================== */
+html[data-theme="win95"] {
+  --bg-outer: #008080; /* Классические обои рабочего стола Windows 95! */
+  --bg-page: #ffffff;
+  --bg-sidebar: #c0c0c0;
+  --bg-surface: #dfdfdf;
+  --bg-surface-alt: #c0c0c0;
+  --bg-code: #f0f0f0;
+  --bg-code-bar: #c0c0c0;
+  --bg-header: #000080;
+  --bg-header-dark: #c0c0c0;
+  --bg-header-hover: #dfdfdf;
+  --header-text: #ffffff;
+  --header-sub: #c0c0c0;
+  --header-accent: #808080;
+
+  --text-main: #000000;
+  --text-heading: #000080;
+  --text-muted: #404040;
+  --border-dark: #404040;
+  --border-light: #808080;
+  --btn-bg: #c0c0c0;
+  --btn-text: #000000;
+
+  --link: #0000ff;
+  --link-visited: #800080;
+  --link-hover: #ff0000;
+  --link-hover-bg: #ffff00;
+
+  --inline-code-bg: #e4e4e4;
+  --inline-code-border: #808080;
+  --inline-code-text: #800000;
+
+  --table-bg: #ffffff;
+  --table-head-bg: #c0c0c0;
+  --table-head-text: #000000;
+  --table-stripe: #f2f2f2;
+
+  --graph-bg: #ffffff;
+  --graph-dot: #c0c0c0;
+  --graph-edge: rgba(0, 0, 128, 0.30);
+  --graph-edge-active: #ff0000;
+  --graph-label: #000000;
+  --graph-label-bg: rgba(255, 255, 255, 0.92);
+}
+
+html[data-theme="win95"] .topbar-nav a,
+html[data-theme="win95"] .topbar-nav button,
+html[data-theme="win95"] .topbar-nav select,
+html[data-theme="win95"] .menu-toggle {
+  background: #c0c0c0;
+  color: #000000 !important;
+  border: 2px outset #ffffff;
+}
+
+html[data-theme="win95"] .progress-pill {
+  background: #000055;
+  color: #00ff00;
+  border: 1px inset #ffffff;
+}
+
+html[data-theme="win95"] .layout {
+  border: 3px outset #ffffff;
+  box-shadow: 4px 4px 0 #000000;
+}
+
+/* ==================== 4. BORLAND / TURBO PASCAL / NORTON COMMANDER (Синий DOS!) ==================== */
+html[data-theme="borland"] {
+  --bg-outer: #000055;
+  --bg-page: #0000aa;
+  --bg-sidebar: #000088;
+  --bg-surface: #000080;
+  --bg-surface-alt: #004488;
+  --bg-code: #000066;
+  --bg-code-bar: #00aaaa;
+  --bg-header: #00aaaa;
+  --bg-header-dark: #000080;
+  --bg-header-hover: #0055aa;
+  --header-text: #000000;
+  --header-sub: #000055;
+  --header-accent: #ffff55;
+
+  --text-main: #ffff55;
+  --text-heading: #ffffff;
+  --text-muted: #aaaaaa;
+  --border-dark: #55ffff;
+  --border-light: #00aaaa;
+  --btn-bg: #00aaaa;
+  --btn-text: #000000;
+
+  --link: #55ffff;
+  --link-visited: #ff55ff;
+  --link-hover: #000000;
+  --link-hover-bg: #ffff55;
+
+  --inline-code-bg: #000066;
+  --inline-code-border: #55ffff;
+  --inline-code-text: #55ff55;
+
+  --table-bg: #000088;
+  --table-head-bg: #00aaaa;
+  --table-head-text: #000000;
+  --table-stripe: #000077;
+
+  --stamp-bg: #ffffff;
+  --stamp-border: #55ffff;
+  --stamp-shadow: #000000;
+  --stamp-text: #000000;
+
+  --callout-prob-bg: #550000;
+  --callout-prob-border: #ff5555;
+  --callout-prob-accent: #ff5555;
+  --callout-prob-title: #ffff55;
+
+  --callout-warn-bg: #553300;
+  --callout-warn-border: #ffff55;
+  --callout-warn-accent: #ffff55;
+  --callout-warn-title: #ffffff;
+
+  --callout-prac-bg: #003366;
+  --callout-prac-border: #55ffff;
+  --callout-prac-accent: #55ffff;
+  --callout-prac-title: #ffffff;
+
+  --callout-tip-bg: #004422;
+  --callout-tip-border: #55ff55;
+  --callout-tip-accent: #55ff55;
+  --callout-tip-title: #ffffff;
+
+  --hl-base: #ffff55;
+  --hl-kw: #ffffff;
+  --hl-type: #55ffff;
+  --hl-fn: #55ff55;
+  --hl-str: #ff55ff;
+  --hl-num: #55ffff;
+  --hl-cmt: #aaaaaa;
+  --hl-meta: #ff5555;
+
+  --graph-bg: #000080;
+  --graph-dot: #0044aa;
+  --graph-edge: rgba(85, 255, 255, 0.35);
+  --graph-edge-dim: rgba(85, 255, 255, 0.08);
+  --graph-edge-active: #ffff55;
+  --graph-label: #ffff55;
+  --graph-label-bg: rgba(0, 0, 128, 0.90);
+  --graph-node-stroke: #ffffff;
+  --graph-node-focus: #ffff55;
+  --graph-read-ring: #55ff55;
+
+  --font-body: "Courier New", Courier, "Lucida Console", Consolas, monospace;
+  --font-heading: "Courier New", Courier, Consolas, monospace;
+  --body-size: 14.8px;
+  --body-line: 1.52;
+  --diagram-filter: brightness(0.92);
+}
+
+html[data-theme="borland"] .site-brand,
+html[data-theme="borland"] .site-brand .brand-sub {
+  color: #000000 !important;
+}
+
+html[data-theme="borland"] .code-toolbar {
+  color: #000000;
+}
+
+/* ==================== 5. MATRIX / HACKER 1998 (Вырвиглазный Зелёный CRT!) ==================== */
+html[data-theme="matrix"] {
+  --bg-outer: #000000;
+  --bg-page: #020802;
+  --bg-sidebar: #000500;
+  --bg-surface: #041404;
+  --bg-surface-alt: #082408;
+  --bg-code: #000a00;
+  --bg-code-bar: #003300;
+  --bg-header: #002200;
+  --bg-header-dark: #000000;
+  --bg-header-hover: #004400;
+  --header-text: #00ff00;
+  --header-sub: #00bb00;
+  --header-accent: #00ff00;
+
+  --text-main: #00ff00;
+  --text-heading: #66ff66;
+  --text-muted: #00aa00;
+  --border-dark: #00cc00;
+  --border-light: #006600;
+  --btn-bg: #002800;
+  --btn-text: #00ff00;
+
+  --link: #ffff00;
+  --link-visited: #00ffff;
+  --link-hover: #000000;
+  --link-hover-bg: #00ff00;
+
+  --inline-code-bg: #002200;
+  --inline-code-border: #00aa00;
+  --inline-code-text: #aaff00;
+
+  --table-bg: #000a00;
+  --table-head-bg: #003300;
+  --table-head-text: #00ff00;
+  --table-stripe: #031203;
+
+  --stamp-bg: #eeffee;
+  --stamp-border: #00ff00;
+  --stamp-shadow: #005500;
+  --stamp-text: #000000;
+
+  --callout-prob-bg: #1a0000;
+  --callout-prob-border: #ff0000;
+  --callout-prob-accent: #ff0000;
+  --callout-prob-title: #ff5555;
+
+  --callout-warn-bg: #1a1800;
+  --callout-warn-border: #ffff00;
+  --callout-warn-accent: #ffff00;
+  --callout-warn-title: #ffff55;
+
+  --callout-prac-bg: #001c00;
+  --callout-prac-border: #00ff00;
+  --callout-prac-accent: #00ff00;
+  --callout-prac-title: #99ff99;
+
+  --callout-tip-bg: #002010;
+  --callout-tip-border: #00ffaa;
+  --callout-tip-accent: #00ffaa;
+  --callout-tip-title: #00ffaa;
+
+  --hl-base: #00ff00;
+  --hl-kw: #ffff00;
+  --hl-type: #00ffff;
+  --hl-fn: #ffffff;
+  --hl-str: #88ff88;
+  --hl-num: #00ffaa;
+  --hl-cmt: #008800;
+  --hl-meta: #ff55ff;
+
+  --graph-bg: #000600;
+  --graph-dot: #003300;
+  --graph-edge: rgba(0, 255, 0, 0.30);
+  --graph-edge-dim: rgba(0, 255, 0, 0.08);
+  --graph-edge-active: #ffff00;
+  --graph-label: #00ff00;
+  --graph-label-bg: rgba(0, 8, 0, 0.90);
+  --graph-node-stroke: #00ff00;
+  --graph-node-focus: #ffff00;
+  --graph-read-ring: #ffffff;
+
+  --font-body: "Courier New", Courier, "Lucida Console", Consolas, monospace;
+  --font-heading: "Courier New", Courier, Consolas, monospace;
+  --body-size: 14.8px;
+  --body-line: 1.52;
+  --scanline-opacity: 0.14;
+  --diagram-filter: brightness(0.86) contrast(1.1);
+}
+
+html[data-theme="matrix"] .article-header h1,
+html[data-theme="matrix"] .site-brand {
+  text-shadow: 0 0 8px rgba(0, 255, 0, 0.65);
+}
+
+/* ==================== 6. AMBER CRT 1985 (Янтарный монохромный монитор) ==================== */
+html[data-theme="amber"] {
+  --bg-outer: #0d0700;
+  --bg-page: #140b00;
+  --bg-sidebar: #100800;
+  --bg-surface: #211200;
+  --bg-surface-alt: #2e1a00;
+  --bg-code: #0e0700;
+  --bg-code-bar: #331c00;
+  --bg-header: #381e00;
+  --bg-header-dark: #140a00;
+  --bg-header-hover: #573000;
+  --header-text: #ffb800;
+  --header-sub: #d48a00;
+  --header-accent: #ffb000;
+
+  --text-main: #ffb000;
+  --text-heading: #ffd257;
+  --text-muted: #b87600;
+  --border-dark: #cc8000;
+  --border-light: #6b4200;
+  --btn-bg: #2e1a00;
+  --btn-text: #ffb800;
+
+  --link: #ffe484;
+  --link-visited: #ff8833;
+  --link-hover: #140b00;
+  --link-hover-bg: #ffb000;
+
+  --inline-code-bg: #261400;
+  --inline-code-border: #8a5500;
+  --inline-code-text: #ffe066;
+
+  --table-bg: #160c00;
+  --table-head-bg: #361e00;
+  --table-head-text: #ffd257;
+  --table-stripe: #1d1000;
+
+  --stamp-bg: #fff5dc;
+  --stamp-border: #cc8000;
+  --stamp-shadow: #000000;
+  --stamp-text: #000000;
+
+  --callout-prob-bg: #2e0f00;
+  --callout-prob-border: #ff5500;
+  --callout-prob-accent: #ff5500;
+  --callout-prob-title: #ff9966;
+
+  --callout-warn-bg: #2b1a00;
+  --callout-warn-border: #ffb000;
+  --callout-warn-accent: #ffb000;
+  --callout-warn-title: #ffe066;
+
+  --callout-prac-bg: #221400;
+  --callout-prac-border: #d99000;
+  --callout-prac-accent: #ffb800;
+  --callout-prac-title: #ffd970;
+
+  --callout-tip-bg: #241600;
+  --callout-tip-border: #b88400;
+  --callout-tip-accent: #ffd000;
+  --callout-tip-title: #ffe680;
+
+  --hl-base: #ffb000;
+  --hl-kw: #fff0a8;
+  --hl-type: #ff8822;
+  --hl-fn: #ffd566;
+  --hl-str: #ffcc66;
+  --hl-num: #ffaa44;
+  --hl-cmt: #996000;
+  --hl-meta: #ffe699;
+
+  --graph-bg: #100800;
+  --graph-dot: #382000;
+  --graph-edge: rgba(255, 176, 0, 0.32);
+  --graph-edge-dim: rgba(255, 176, 0, 0.08);
+  --graph-edge-active: #ffffff;
+  --graph-label: #ffb800;
+  --graph-label-bg: rgba(16, 8, 0, 0.90);
+  --graph-node-stroke: #140b00;
+  --graph-node-focus: #ffe680;
+  --graph-read-ring: #ffe680;
+
+  --font-body: "Courier New", Courier, "Lucida Console", Consolas, monospace;
+  --font-heading: "Courier New", Courier, Consolas, monospace;
+  --body-size: 14.8px;
+  --body-line: 1.52;
+  --scanline-opacity: 0.12;
+  --diagram-filter: sepia(0.35) brightness(0.88);
+}
+
+/* ==================== 7. GEOCITIES / NAROD.RU 2001 (Кислотный Рунет!) ==================== */
+html[data-theme="geocities"] {
+  --bg-outer: #000033;
+  --bg-page: #0b002b;
+  --bg-sidebar: #05001c;
+  --bg-surface: #18004d;
+  --bg-surface-alt: #290066;
+  --bg-code: #000022;
+  --bg-code-bar: #660099;
+  --bg-header: #440077;
+  --bg-header-dark: #000044;
+  --bg-header-hover: #8800aa;
+  --header-text: #ffff00;
+  --header-sub: #00ffff;
+  --header-accent: #00ff00;
+
+  --text-main: #00ffff;
+  --text-heading: #ff00ff;
+  --text-muted: #99aaff;
+  --border-dark: #00ff00;
+  --border-light: #ff00ff;
+  --btn-bg: #330066;
+  --btn-text: #ffff00;
+
+  --link: #ffff00;
+  --link-visited: #ff66ff;
+  --link-hover: #000000;
+  --link-hover-bg: #00ff00;
+
+  --inline-code-bg: #220055;
+  --inline-code-border: #ff00ff;
+  --inline-code-text: #00ff00;
+
+  --table-bg: #0e0038;
+  --table-head-bg: #550088;
+  --table-head-text: #ffff00;
+  --table-stripe: #16004a;
+
+  --stamp-bg: #ffffff;
+  --stamp-border: #ff00ff;
+  --stamp-shadow: #00ff00;
+  --stamp-text: #000000;
+
+  --callout-prob-bg: #3d001a;
+  --callout-prob-border: #ff0055;
+  --callout-prob-accent: #ff0055;
+  --callout-prob-title: #ffff00;
+
+  --callout-warn-bg: #332a00;
+  --callout-warn-border: #ffff00;
+  --callout-warn-accent: #ffff00;
+  --callout-warn-title: #ffff00;
+
+  --callout-prac-bg: #001f4d;
+  --callout-prac-border: #00ffff;
+  --callout-prac-accent: #00ffff;
+  --callout-prac-title: #00ff00;
+
+  --callout-tip-bg: #003322;
+  --callout-tip-border: #00ff00;
+  --callout-tip-accent: #00ff00;
+  --callout-tip-title: #ffff00;
+
+  --hl-base: #00ffff;
+  --hl-kw: #ff00ff;
+  --hl-type: #00ff00;
+  --hl-fn: #ffff00;
+  --hl-str: #ffaa00;
+  --hl-num: #ff66ff;
+  --hl-cmt: #7788cc;
+  --hl-meta: #ffffff;
+
+  --graph-bg: #06001f;
+  --graph-dot: #330066;
+  --graph-edge: rgba(255, 0, 255, 0.35);
+  --graph-edge-dim: rgba(0, 255, 255, 0.08);
+  --graph-edge-active: #ffff00;
+  --graph-label: #00ffff;
+  --graph-label-bg: rgba(6, 0, 31, 0.90);
+  --graph-node-stroke: #ffff00;
+  --graph-node-focus: #00ff00;
+  --graph-read-ring: #00ff00;
+
+  --font-body: "Courier New", Courier, monospace;
+  --font-heading: "Times New Roman", Georgia, serif;
+  --body-size: 15px;
+  --body-line: 1.55;
+  --diagram-filter: brightness(0.92);
+}
+
+html[data-theme="geocities"] body {
+  background-image: radial-gradient(#ffffff 1px, transparent 1px), radial-gradient(#ff00ff 1px, transparent 1px);
+  background-size: 46px 46px;
+  background-position: 0 0, 23px 23px;
+}
+
+/* ==================== 8. HOTDOG STAND (Легендарный вырвиглаз Windows 3.1, 1992!) ==================== */
+html[data-theme="hotdog"] {
+  --bg-outer: #ff0000;
+  --bg-page: #ffff00;
+  --bg-sidebar: #ff2200;
+  --bg-surface: #ffea00;
+  --bg-surface-alt: #ff0000;
+  --bg-code: #ffffff;
+  --bg-code-bar: #000000;
+  --bg-header: #000000;
+  --bg-header-dark: #ff0000;
+  --bg-header-hover: #ffff00;
+  --header-text: #ffff00;
+  --header-sub: #ffffff;
+  --header-accent: #ff0000;
+
+  --text-main: #000000;
+  --text-heading: #000000;
+  --text-muted: #440000;
+  --border-dark: #000000;
+  --border-light: #aa0000;
+  --btn-bg: #ff0000;
+  --btn-text: #ffffff;
+
+  --link: #0000cc;
+  --link-visited: #550088;
+  --link-hover: #ffffff;
+  --link-hover-bg: #ff0000;
+
+  --inline-code-bg: #ffffff;
+  --inline-code-border: #000000;
+  --inline-code-text: #cc0000;
+
+  --table-bg: #ffffff;
+  --table-head-bg: #ff0000;
+  --table-head-text: #ffff00;
+  --table-stripe: #fff6aa;
+
+  --stamp-bg: #ffffff;
+  --stamp-border: #000000;
+  --stamp-shadow: #000000;
+  --stamp-text: #000000;
+
+  --callout-prob-bg: #ff0000;
+  --callout-prob-border: #000000;
+  --callout-prob-accent: #000000;
+  --callout-prob-title: #ffff00;
+
+  --callout-warn-bg: #ffffff;
+  --callout-warn-border: #000000;
+  --callout-warn-accent: #ff0000;
+  --callout-warn-title: #cc0000;
+
+  --callout-prac-bg: #fff8cc;
+  --callout-prac-border: #000000;
+  --callout-prac-accent: #000000;
+  --callout-prac-title: #000000;
+
+  --callout-tip-bg: #ffffff;
+  --callout-tip-border: #000000;
+  --callout-tip-accent: #000000;
+  --callout-tip-title: #000000;
+
+  --graph-bg: #ffff66;
+  --graph-dot: #dd0000;
+  --graph-edge: rgba(0, 0, 0, 0.45);
+  --graph-edge-dim: rgba(0, 0, 0, 0.12);
+  --graph-edge-active: #ff0000;
+  --graph-label: #000000;
+  --graph-label-bg: rgba(255, 255, 255, 0.94);
+  --graph-node-stroke: #000000;
+  --graph-node-focus: #ff0000;
+  --graph-read-ring: #008000;
+
+  --font-body: "Times New Roman", Times, Georgia, serif;
+  --font-heading: "Courier New", Courier, monospace;
+}
+
+html[data-theme="hotdog"] .sidebar,
+html[data-theme="hotdog"] .sidebar summary,
+html[data-theme="hotdog"] .sidebar a,
+html[data-theme="hotdog"] .sidebar-footer {
+  color: #ffff00 !important;
+}
+
+html[data-theme="hotdog"] .sidebar a:hover {
+  background: #000000;
+  color: #ffffff !important;
+}
+
+html[data-theme="hotdog"] .code-toolbar {
+  color: #ffff00;
+}
+
+html[data-theme="hotdog"] .callout-problem {
+  color: #ffffff;
+}
+
+html[data-theme="hotdog"] .callout-problem a {
+  color: #ffff00;
+}
+
+html[data-theme="hotdog"] .topbar-nav a:hover,
+html[data-theme="hotdog"] .topbar-nav button:hover {
+  color: #000000 !important;
+}
+
+/* ==================== GLOBAL BASE ==================== */
 * {
   box-sizing: border-box;
 }
@@ -160,10 +752,27 @@ html, body {
   padding: 0;
   background-color: var(--bg-outer);
   color: var(--text-main);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.62;
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: var(--body-line);
   -webkit-text-size-adjust: 100%;
+}
+
+/* Subtle CRT scanline overlay ONLY on CRT themes (matrix / amber) */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+  opacity: var(--scanline-opacity);
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.55) 3px,
+    rgba(0, 0, 0, 0.55) 4px
+  );
 }
 
 a {
@@ -182,9 +791,7 @@ a:hover {
 }
 
 a.wikilink {
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-style: solid;
+  font-weight: 600;
 }
 
 a.wikilink::before {
@@ -202,7 +809,7 @@ a.wikilink::before {
   top: 0;
   z-index: 100;
   background: var(--bg-header);
-  color: #ffffff;
+  color: var(--header-text);
   border-bottom: 3px solid var(--header-accent);
   padding: 6px 12px;
   display: flex;
@@ -220,24 +827,24 @@ a.wikilink::before {
 }
 
 .site-brand {
-  color: #ffffff !important;
+  color: var(--header-text) !important;
   text-decoration: none !important;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-weight: bold;
   font-size: 16px;
-  letter-spacing: 0.4px;
+  letter-spacing: 0.5px;
   white-space: nowrap;
 }
 
 .site-brand:hover {
   background: transparent;
-  color: #ffe28a !important;
+  opacity: 0.9;
 }
 
 .site-brand .brand-sub {
   font-weight: normal;
   font-size: 12px;
-  color: #bfd4f2;
+  color: var(--header-sub);
   margin-left: 6px;
 }
 
@@ -246,36 +853,46 @@ a.wikilink::before {
   align-items: center;
   gap: 6px;
   flex-wrap: nowrap;
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
 }
 
 .topbar-nav a,
-.topbar-nav button {
-  color: #e9f1fc !important;
+.topbar-nav button,
+.topbar-nav select {
+  color: var(--header-text) !important;
   background: var(--bg-header-dark);
-  border: 1px solid #4d6e9c;
-  padding: 3px 8px;
+  border: 1px solid var(--border-dark);
+  padding: 3px 7px;
   text-decoration: none;
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
   cursor: pointer;
   white-space: nowrap;
 }
 
+.topbar-nav select {
+  max-width: 165px;
+}
+
+.topbar-nav select option {
+  background: #1a1c20;
+  color: #f0f0e8;
+}
+
 .topbar-nav a:hover,
-.topbar-nav button:hover {
+.topbar-nav button:hover,
+.topbar-nav select:hover {
   background: var(--bg-header-hover);
-  color: #ffffff !important;
   border-color: var(--header-accent);
 }
 
 .menu-toggle {
   display: none;
   background: var(--bg-header-dark);
-  color: #ffffff;
-  border: 1px solid #6c8ebf;
-  font-family: var(--font-mono);
+  color: var(--header-text);
+  border: 1px solid var(--border-dark);
+  font-family: var(--font-ui);
   font-size: 14px;
   font-weight: bold;
   padding: 4px 9px;
@@ -283,10 +900,10 @@ a.wikilink::before {
 }
 
 .progress-pill {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   background: var(--bg-header-dark);
-  border: 1px solid #4d6e9c;
+  border: 1px solid var(--border-dark);
   padding: 2px 7px;
   color: #9be89b;
   white-space: nowrap;
@@ -300,18 +917,19 @@ a.wikilink::before {
   align-items: stretch;
   min-height: calc(100vh - 44px);
   background: var(--bg-page);
-  border-left: 1px solid var(--border-dark);
-  border-right: 1px solid var(--border-dark);
+  border-left: 2px solid var(--border-dark);
+  border-right: 2px solid var(--border-dark);
 }
 
 /* ==================== SIDEBAR ==================== */
 .sidebar {
-  width: 285px;
+  width: 288px;
   flex-shrink: 0;
   background: var(--bg-sidebar);
-  border-right: 1px solid var(--border-dark);
+  border-right: 2px solid var(--border-dark);
   padding: 12px 10px 28px;
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
   overflow-y: auto;
   max-height: calc(100vh - 44px);
   position: sticky;
@@ -325,19 +943,19 @@ a.wikilink::before {
   padding-bottom: 8px;
   margin-bottom: 10px;
   border-bottom: 1px solid var(--border-dark);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-weight: bold;
 }
 
 .sidebar-search-btn {
   width: 100%;
   text-align: left;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   padding: 6px 8px;
   margin-bottom: 10px;
   background: var(--bg-page);
-  border: 1px solid var(--border-dark);
+  border: 2px inset var(--border-dark);
   color: var(--text-muted);
   cursor: pointer;
 }
@@ -356,7 +974,7 @@ a.wikilink::before {
 .nav-group summary {
   cursor: pointer;
   font-weight: bold;
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--text-heading);
   padding: 3px 2px;
   user-select: none;
@@ -365,7 +983,6 @@ a.wikilink::before {
 
 .nav-group summary::before {
   content: "[+] ";
-  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-muted);
 }
@@ -377,7 +994,7 @@ a.wikilink::before {
 .nav-group ul {
   list-style: none;
   margin: 4px 0 2px;
-  padding: 0 0 0 10px;
+  padding: 0 0 0 8px;
 }
 
 .nav-group li {
@@ -406,12 +1023,11 @@ a.wikilink::before {
 
 .nav-group li a.active {
   background: var(--bg-header);
-  color: #ffffff !important;
+  color: var(--header-text) !important;
   font-weight: bold;
 }
 
 .nav-read-dot {
-  font-family: var(--font-mono);
   font-size: 11px;
   color: var(--text-muted);
   flex-shrink: 0;
@@ -432,7 +1048,6 @@ a.active .nav-read-dot.is-read {
   border-top: 1px solid var(--border-light);
   font-size: 11.5px;
   color: var(--text-muted);
-  font-family: var(--font-mono);
 }
 
 .sidebar-backdrop {
@@ -448,22 +1063,22 @@ a.active .nav-read-dot.is-read {
 }
 
 .breadcrumbs {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-muted);
   margin-bottom: 8px;
 }
 
 .article-header {
-  border-bottom: 2px solid var(--border-dark);
+  border-bottom: 3px double var(--border-dark);
   padding-bottom: 10px;
   margin-bottom: 16px;
 }
 
 .article-header h1 {
-  font-family: var(--font-serif);
-  font-size: 27px;
-  line-height: 1.25;
+  font-family: var(--font-heading);
+  font-size: 28px;
+  line-height: 1.22;
   margin: 0 0 10px;
   color: var(--text-heading);
 }
@@ -473,8 +1088,8 @@ a.active .nav-read-dot.is-read {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 12px;
-  font-family: var(--font-mono);
-  font-size: 12.5px;
+  font-family: var(--font-ui);
+  font-size: 12px;
   color: var(--text-muted);
 }
 
@@ -544,17 +1159,16 @@ a.active .nav-read-dot.is-read {
   min-width: 260px;
   max-width: 100%;
   background: var(--bg-surface);
-  border: 1px solid var(--border-dark);
+  border: 2px groove var(--border-dark);
   padding: 8px 14px;
   margin: 4px 0 18px;
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
 }
 
 .toc-box summary {
   cursor: pointer;
-  font-family: var(--font-mono);
   font-weight: bold;
-  font-size: 13px;
   color: var(--text-heading);
 }
 
@@ -569,22 +1183,22 @@ a.active .nav-read-dot.is-read {
 
 .toc-box li.toc-h3 {
   margin-left: 14px;
-  font-size: 12.5px;
+  font-size: 12px;
 }
 
 /* ==================== PROSE & TYPOGRAPHY ==================== */
 .article-body h2 {
-  font-family: var(--font-serif);
-  font-size: 21px;
+  font-family: var(--font-heading);
+  font-size: 22px;
   margin: 26px 0 10px;
   padding-bottom: 4px;
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-dark);
   color: var(--text-heading);
 }
 
 .article-body h3 {
-  font-family: var(--font-sans);
-  font-size: 16.5px;
+  font-family: var(--font-heading);
+  font-size: 18px;
   margin: 18px 0 8px;
   color: var(--text-heading);
 }
@@ -604,13 +1218,13 @@ a.active .nav-read-dot.is-read {
 
 .article-body hr {
   border: 0;
-  border-top: 1px solid var(--border-light);
+  border-top: 2px groove var(--border-dark);
   margin: 22px 0;
 }
 
 .article-body code {
   font-family: var(--font-mono);
-  font-size: 0.9em;
+  font-size: 0.88em;
   background: var(--inline-code-bg);
   border: 1px solid var(--inline-code-border);
   padding: 1px 4px;
@@ -620,13 +1234,8 @@ a.active .nav-read-dot.is-read {
 /* ==================== CODE BLOCKS WITH COPY BUTTON ==================== */
 .code-block {
   margin: 14px 0 18px;
-  border: 1px solid var(--border-dark);
-  border-left: 4px solid var(--bg-header);
+  border: 2px inset var(--border-dark);
   background: var(--bg-code);
-}
-
-html[data-theme="dark"] .code-block {
-  border-left-color: #5e97e6;
 }
 
 .code-toolbar {
@@ -634,9 +1243,9 @@ html[data-theme="dark"] .code-block {
   justify-content: space-between;
   align-items: center;
   background: var(--bg-code-bar);
-  border-bottom: 1px solid var(--border-light);
+  border-bottom: 1px solid var(--border-dark);
   padding: 4px 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-main);
 }
@@ -648,17 +1257,17 @@ html[data-theme="dark"] .code-block {
 }
 
 .copy-btn {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   padding: 2px 9px;
-  background: var(--bg-surface);
-  color: var(--text-main);
-  border: 1px outset var(--border-dark);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 2px outset var(--border-dark);
   cursor: pointer;
 }
 
 .copy-btn:hover {
-  background: var(--bg-surface-alt);
+  filter: brightness(1.08);
 }
 
 .copy-btn:active {
@@ -684,44 +1293,34 @@ html[data-theme="dark"] .code-block {
   background: transparent;
   border: none;
   padding: 0;
-  color: var(--text-main);
+  color: var(--hl-base);
+  font-family: var(--font-mono);
   font-size: 13.2px;
-  line-height: 1.48;
+  line-height: 1.46;
   display: block;
 }
 
-/* Dark theme syntax highlighting overrides for Highlight.js (VS Dark+ inspired) */
-html[data-theme="dark"] .hljs { color: #d8d8d0; background: transparent; }
-html[data-theme="dark"] .hljs-keyword,
-html[data-theme="dark"] .hljs-selector-tag,
-html[data-theme="dark"] .hljs-built_in,
-html[data-theme="dark"] .hljs-name { color: #6cb6ff; }
-html[data-theme="dark"] .hljs-type,
-html[data-theme="dark"] .hljs-title.class_,
-html[data-theme="dark"] .hljs-class .hljs-title { color: #56d4c0; }
-html[data-theme="dark"] .hljs-title.function_,
-html[data-theme="dark"] .hljs-section { color: #e5d88b; }
-html[data-theme="dark"] .hljs-string,
-html[data-theme="dark"] .hljs-attr,
-html[data-theme="dark"] .hljs-attribute { color: #e09675; }
-html[data-theme="dark"] .hljs-number,
-html[data-theme="dark"] .hljs-literal { color: #b5cea8; }
-html[data-theme="dark"] .hljs-comment,
-html[data-theme="dark"] .hljs-quote { color: #7ea870; font-style: italic; }
-html[data-theme="dark"] .hljs-meta,
-html[data-theme="dark"] .hljs-symbol { color: #c594f5; }
+/* Universal Theme-Driven Highlight.js Token Palette */
+.hljs { color: var(--hl-base) !important; background: transparent !important; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-name { color: var(--hl-kw) !important; font-weight: bold; }
+.hljs-type, .hljs-title.class_, .hljs-class .hljs-title { color: var(--hl-type) !important; }
+.hljs-title.function_, .hljs-section { color: var(--hl-fn) !important; }
+.hljs-string, .hljs-attr, .hljs-attribute { color: var(--hl-str) !important; }
+.hljs-number, .hljs-literal { color: var(--hl-num) !important; }
+.hljs-comment, .hljs-quote { color: var(--hl-cmt) !important; font-style: italic; }
+.hljs-meta, .hljs-symbol { color: var(--hl-meta) !important; }
 
 /* ==================== CALLOUTS ==================== */
 .callout {
   margin: 16px 0;
   padding: 10px 14px;
-  border: 1px solid var(--border-dark);
-  border-left-width: 5px;
+  border: 2px ridge var(--border-dark);
+  border-left: 6px solid var(--border-dark);
   background: var(--bg-surface);
 }
 
 .callout-title {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-weight: bold;
   font-size: 13px;
   text-transform: uppercase;
@@ -750,8 +1349,8 @@ html[data-theme="dark"] .hljs-symbol { color: #c594f5; }
 
 .callout-practice, .callout-example {
   background: var(--callout-prac-bg);
-  border: 1px dashed var(--callout-prac-border);
-  border-left: 5px solid var(--callout-prac-accent);
+  border: 2px dashed var(--callout-prac-border);
+  border-left: 6px solid var(--callout-prac-accent);
 }
 .callout-practice .callout-title, .callout-example .callout-title { color: var(--callout-prac-title); }
 
@@ -775,12 +1374,12 @@ html[data-theme="dark"] .hljs-symbol { color: #c594f5; }
   margin: 12px 0;
   padding: 8px 12px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-dark);
+  border: 2px outset var(--border-dark);
 }
 
 .article-body details summary {
   cursor: pointer;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-weight: bold;
   font-size: 13px;
   color: var(--link);
@@ -796,7 +1395,7 @@ html[data-theme="dark"] .hljs-symbol { color: #c594f5; }
 table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 13.5px;
+  font-size: 0.92em;
   background: var(--table-bg);
 }
 
@@ -809,7 +1408,7 @@ th, td {
 
 th {
   background: var(--table-head-bg);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12.5px;
   color: var(--table-head-text);
 }
@@ -824,14 +1423,10 @@ tr:nth-child(even) td {
   height: auto;
   display: block;
   margin: 14px auto;
-  border: 1px solid var(--border-dark);
+  border: 2px solid var(--border-dark);
   background: #ffffff;
   padding: 4px;
-}
-
-html[data-theme="dark"] .article-body img:not(.raw-logo) {
-  filter: brightness(0.92) contrast(1.04);
-  background: #e9e9e2;
+  filter: var(--diagram-filter);
 }
 
 /* ==================== TAGS, BACKLINKS & LOCAL GRAPH ==================== */
@@ -843,7 +1438,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
 }
 
 .tag-chip {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   background: var(--bg-surface-alt);
   border: 1px solid var(--border-dark);
@@ -857,18 +1452,18 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   gap: 14px;
   margin-top: 24px;
   padding-top: 16px;
-  border-top: 2px solid var(--border-dark);
+  border-top: 3px double var(--border-dark);
 }
 
 .conn-panel {
   background: var(--bg-surface);
-  border: 1px solid var(--border-dark);
+  border: 2px groove var(--border-dark);
   padding: 10px 12px;
 }
 
 .conn-panel h3 {
   margin: 0 0 8px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 13px;
   text-transform: uppercase;
   color: var(--text-heading);
@@ -879,7 +1474,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
 .conn-panel ul {
   margin: 0;
   padding-left: 18px;
-  font-size: 13px;
+  font-size: 0.9em;
 }
 
 .local-graph-wrap {
@@ -887,7 +1482,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   width: 100%;
   height: 250px;
   background: var(--graph-bg);
-  border: 1px inset var(--border-dark);
+  border: 2px inset var(--border-dark);
 }
 
 .local-graph-wrap canvas {
@@ -905,13 +1500,14 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   margin-top: 24px;
   padding-top: 14px;
   border-top: 1px solid var(--border-light);
-  font-family: var(--font-mono);
-  font-size: 13px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
 }
 
 .pager a {
-  background: var(--bg-surface);
-  border: 1px outset var(--border-dark);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 2px outset var(--border-dark);
   padding: 6px 10px;
   text-decoration: none;
   max-width: 48%;
@@ -924,14 +1520,14 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
 /* ==================== HOME DIRECTORY GRID ==================== */
 .dir-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
   gap: 12px;
   margin: 16px 0 22px;
 }
 
 .dir-box {
   background: var(--bg-surface);
-  border: 1px solid var(--border-dark);
+  border: 2px groove var(--border-dark);
   padding: 10px 12px;
 }
 
@@ -947,8 +1543,8 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
 
 .dir-box-head h3 {
   margin: 0;
-  font-family: var(--font-mono);
-  font-size: 13.5px;
+  font-family: var(--font-ui);
+  font-size: 13px;
   color: var(--text-heading);
 }
 
@@ -957,7 +1553,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   gap: 4px;
   background: var(--stamp-bg);
   padding: 2px 4px;
-  border: 1px solid var(--border-light);
+  border: 1px solid var(--border-dark);
 }
 
 .dir-box-logos img {
@@ -973,7 +1569,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
 .dir-box ul {
   margin: 0;
   padding-left: 17px;
-  font-size: 13px;
+  font-size: 0.92em;
 }
 
 .dir-box li {
@@ -987,41 +1583,35 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   align-items: center;
   gap: 8px 10px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-dark);
+  border: 2px groove var(--border-dark);
   padding: 8px 10px;
   margin-bottom: 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12.5px;
 }
 
 .graph-filter-input {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12.5px;
   padding: 3px 7px;
   background: var(--bg-page);
   color: var(--text-main);
-  border: 1px inset var(--border-dark);
+  border: 2px inset var(--border-dark);
   min-width: 170px;
 }
 
 .graph-btn {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
   padding: 3px 9px;
-  background: var(--bg-surface-alt);
-  color: var(--text-main);
-  border: 1px outset var(--border-dark);
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  border: 2px outset var(--border-dark);
   cursor: pointer;
 }
 
 .graph-btn:hover {
-  background: var(--bg-page);
-}
-
-.graph-btn.active {
-  background: var(--bg-header);
-  color: #ffffff;
-  border-style: inset;
+  filter: brightness(1.08);
 }
 
 .global-graph-stage {
@@ -1047,10 +1637,11 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   max-width: 300px;
   background: var(--bg-page);
   color: var(--text-main);
-  border: 2px solid var(--bg-header);
+  border: 2px solid var(--border-dark);
   padding: 9px 12px;
-  font-size: 12.5px;
-  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.32);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.4);
   display: none;
 }
 
@@ -1063,7 +1654,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   flex-wrap: wrap;
   gap: 8px 14px;
   margin-top: 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12px;
 }
 
@@ -1088,7 +1679,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   position: fixed;
   inset: 0;
   z-index: 300;
-  background: rgba(10, 14, 22, 0.68);
+  background: rgba(0, 0, 0, 0.72);
   padding: 40px 12px;
   overflow-y: auto;
 }
@@ -1102,8 +1693,8 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   margin: 0 auto;
   background: var(--bg-page);
   color: var(--text-main);
-  border: 2px solid var(--bg-header);
-  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.4);
+  border: 3px outset var(--border-dark);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5);
 }
 
 .search-box-bar {
@@ -1111,17 +1702,17 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   align-items: center;
   justify-content: space-between;
   background: var(--bg-header);
-  color: #fff;
+  color: var(--header-text);
   padding: 6px 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 13px;
 }
 
 .search-box-bar button {
   background: #a32020;
   color: #fff;
-  border: 1px solid #fff;
-  font-family: var(--font-mono);
+  border: 2px outset #ffffff;
+  font-family: var(--font-ui);
   cursor: pointer;
   padding: 1px 7px;
 }
@@ -1134,7 +1725,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
 .search-input-wrap input {
   width: 100%;
   padding: 8px 10px;
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 15px;
   border: 2px inset var(--border-dark);
   background: var(--bg-surface);
@@ -1160,28 +1751,24 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
 
 .search-hit-title {
   font-weight: bold;
-  font-size: 14px;
+  font-size: 15px;
   color: var(--link);
 }
 
 .search-hit-meta {
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 11.5px;
   color: var(--text-muted);
 }
 
 .search-hit-desc {
-  font-size: 12.5px;
+  font-size: 13px;
   color: var(--text-main);
   margin-top: 2px;
 }
 
 /* ==================== MOBILE MODE ==================== */
 @media (max-width: 880px) {
-  html, body {
-    font-size: 15.5px;
-  }
-
   .menu-toggle {
     display: inline-block;
   }
@@ -1190,6 +1777,12 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   .progress-pill,
   .hide-mobile {
     display: none;
+  }
+
+  .topbar-nav select {
+    max-width: 122px;
+    font-size: 12px;
+    padding: 3px 4px;
   }
 
   .layout {
@@ -1208,7 +1801,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
     z-index: 220;
     transform: translateX(-105%);
     transition: transform 0.16s ease-out;
-    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.45);
+    box-shadow: 4px 0 12px rgba(0, 0, 0, 0.5);
   }
 
   .sidebar.open {
@@ -1224,7 +1817,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
     position: fixed;
     inset: 0;
     z-index: 210;
-    background: rgba(0, 0, 0, 0.5);
+    background: rgba(0, 0, 0, 0.55);
   }
 
   .main {
@@ -1233,7 +1826,7 @@ html[data-theme="dark"] .article-body img:not(.raw-logo) {
   }
 
   .article-header h1 {
-    font-size: 22px;
+    font-size: 23px;
   }
 
   .connections-grid {
