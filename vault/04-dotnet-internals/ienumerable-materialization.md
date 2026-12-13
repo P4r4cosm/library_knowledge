@@ -75,7 +75,7 @@ public static IEnumerable<string> ReadErrorLines(string path)
 }
 ```
 > [!warning] Ловушка `yield return` с `try/catch` и валидацией аргументов
-> Проверка `ArgumentNullException.ThrowIfNull(path)` внутри метода с `yield return` **НЕ сработает при вызове метода** — она отложится до первого `MoveNext()`! В Senior-коде валидацию делают в синхронном методе-обёртке, а итератор выносят в локальную функцию `IEnumerable<string> Core()`.
+> Проверка `ArgumentNullException.ThrowIfNull(path)` внутри метода с `yield return` **НЕ сработает при вызове метода** — она отложится до первого `MoveNext()`! На практике валидацию делают в синхронном методе-обёртке, а итератор выносят в локальную функцию `IEnumerable<string> Core()`.
 
 ## `IAsyncEnumerable<T>` — потоковая отдача из БД и HTTP без буферизации
 

@@ -27,7 +27,7 @@ summary: "Как устроены Singleton, Scoped и Transient в .NET DI, п�
 - `Singleton → Scoped` = **НЕЛЬЗЯ!** (`Scoped` окажется «в плену» у `Singleton` и будет жить вечно, теряя потокобезопасность и копя [[ef-core-change-tracker|Change Tracker]] до OOM).
 - `Singleton → Transient (с IDisposable)` = **утечка памяти!** Если Transient-сервис реализует `IDisposable`, корневой контейнер держит на него ссылку до завершения приложения.
 
-В режиме `Development` ASP.NET Core сам включает `ValidateScopes = true` и падает при старте. **Совет Senior:** включите `ValidateScopes = true` и `ValidateOnBuild = true` **даже в Production** (через `builder.Host.UseDefaultServiceProvider(...)`), чтобы не узнавать о забытой регистрации `AddScoped` в 3 часа ночи на живом запросе!
+В режиме `Development` ASP.NET Core сам включает `ValidateScopes = true` и падает при старте. **Рекомендация:** включите `ValidateScopes = true` и `ValidateOnBuild = true` **также в Production** (через `builder.Host.UseDefaultServiceProvider(...)`), чтобы обнаруживать ошибки регистрации зависимостей при старте контейнера, а не во время обработки запросов.
 
 ## Как правильно брать `Scoped` (`DbContext`) внутри `Singleton` / `BackgroundService`
 

@@ -2,8 +2,7 @@
 title: "Rate Limiting, Output Caching, Channel<T> и Graceful Shutdown в ASP.NET Core"
 short_title: "RateLimit, Channel и Shutdown"
 section: "05-backend-aspnet"
-order: 7
-level: "Senior"
+order: 8
 read_time: "6 мин"
 logos: ["dotnet", "redis", "openshift"]
 tags: ["rate-limiting", "output-caching", "channels", "graceful-shutdown", "aspnet-core"]

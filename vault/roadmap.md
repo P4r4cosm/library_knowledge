@@ -1,17 +1,9 @@
 ---
-title: "Роадмап развития: Middle → Senior .NET Web Developer"
-short_title: "Роадмап"
+title: "Карта тем справочника"
+short_title: "Карта тем"
 ---
 
-Структурированная карта навыков современного Senior .NET-разработчика. Отмеченные пункты уже разобраны в базе знаний (кликай по ссылкам); неотмеченные — задел для пополнения базы (шаблон лежит в `vault/_templates/note-template.md`).
-
-> [!note] Какие важные темы добавлены сверх базового списка
-> Помимо БД, брокеров, мониторинга, внутренностей C#, Blazor/Angular/MAUI, Docker/OpenShift, Azure Pipelines, xUnit/bUnit и AI-агентов, для уровня Senior критичны ещё 5 блоков:
-> 1. **ASP.NET Core Pipeline & Resilience:** DI Lifetimes (`Captive Dependency`), `IHttpClientFactory` + Polly v8 (`Microsoft.Extensions.Http.Resilience`), `HybridCache` + Redis.
-> 2. **Безопасность и Auth:** OAuth 2.0 / OIDC, JWT vs Reference Token, паттерн **BFF** для Blazor/Angular, Data Protection API в k8s/OpenShift.
-> 3. **Конкурентность и распределённые данные:** Optimistic vs Pessimistic Locking (`xmin`/`rowversion`), Idempotency Key, Saga.
-> 4. **Диагностика продакшена:** `dotnet-counters`, `dotnet-trace`, `dotnet-dump`, `dotnet-gcdump` внутри контейнеров OpenShift.
-> 5. **API-контракты и протоколы:** gRPC, SignalR + Redis Backplane, Keyset Pagination, ProblemDetails (RFC 9457), `.NET Aspire`.
+Структурированный перечень инженерных тем по .NET, базам данных, распределённым системам, фронтенду и инфраструктуре. Отмеченные пункты ссылаются на готовые статьи; остальные — запланированные разделы (шаблон заметки: `vault/_templates/note-template.md`).
 
 ---
 
@@ -50,6 +42,7 @@ short_title: "Роадмап"
 ## 05. Backend и ASP.NET Core
 - [x] [[di-lifetimes-captive-dependency|DI Lifetimes, Captive Dependency, IServiceScopeFactory и Keyed Services]]
 - [x] [[httpclient-resilience|HttpClient, Sockets Exhaustion, DNS Rotation и Polly v8 Resilience]]
+- [x] [[caching-inmemory-vs-redis|Подходы к кэшированию: In-Memory в сервисе vs Redis, паттерны и политики вытеснения]]
 - [x] [[caching-hybridcache-redis|Кэширование: HybridCache (.NET 9/10), Redis и защита от Cache Stampede]]
 - [x] [[auth-oidc-bff|OAuth 2.0, OIDC, JWT vs Cookies и паттерн BFF для Blazor/SPA]]
 - [x] [[aspnet-middleware-problemdetails|Middleware Pipeline, Minimal APIs vs Controllers, Filters и ProblemDetails (RFC 9457)]]

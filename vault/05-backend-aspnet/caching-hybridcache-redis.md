@@ -2,8 +2,7 @@
 title: "Кэширование в .NET 9/10: HybridCache, Redis и защита от Cache Stampede"
 short_title: "HybridCache и Redis"
 section: "05-backend-aspnet"
-order: 3
-level: "Senior"
+order: 4
 read_time: "6 мин"
 logos: ["redis", "dotnet"]
 tags: ["caching", "hybridcache", "redis", "performance", "aspnet-core"]
@@ -14,6 +13,8 @@ summary: "Почему связки IMemoryCache + IDistributedCache мало, �
 > Карточка популярного товара закэширована в Redis на 5 минут. В 12:00:00 TTL истекает. В ту же секунду 800 пользователей открывают этот товар: все 800 запросов видят «cache miss» и **одновременно бьют тяжёлым SQL-запросом в PostgreSQL**. База умирает под нагрузкой — это называется **Cache Stampede** (или **Thundering Herd** — «эффект стада»).
 
 ## L1 (In-Memory) vs L2 (Redis) кэш
+
+*(Подробное сравнение In-Memory и Redis, паттернов Cache-Aside / Write-Through и политик вытеснения — в статье [[caching-inmemory-vs-redis|Подходы к кэшированию: In-Memory vs Redis]].)*
 
 | Уровень | Где лежит | Задержка | Проблемы в одиночку |
 | :--- | :--- | :--- | :--- |

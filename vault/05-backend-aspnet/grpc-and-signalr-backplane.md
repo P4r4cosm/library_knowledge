@@ -2,8 +2,7 @@
 title: "gRPC (HTTP/2 + Protobuf) и SignalR (WebSockets + Redis Backplane в OpenShift)"
 short_title: "gRPC и SignalR Backplane"
 section: "05-backend-aspnet"
-order: 6
-level: "Senior"
+order: 7
 read_time: "7 мин"
 logos: ["dotnet", "redis", "openshift"]
 tags: ["grpc", "protobuf", "signalr", "websockets", "redis", "http2"]

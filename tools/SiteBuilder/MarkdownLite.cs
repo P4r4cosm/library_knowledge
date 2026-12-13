@@ -181,11 +181,11 @@ public static class MarkdownLite
                 var customTitle = cm.Groups[2].Value.Trim();
                 var defaultTitle = type switch
                 {
-                    "problem" or "danger" => "Боль / Проблема в проде",
-                    "warning" or "pitfall" => "Грабли в продакшене",
-                    "practice" or "example" => "Практическое задание",
-                    "tip" => "Совет Senior-разработчика",
-                    _ => "На заметку"
+                    "problem" or "danger" => "Проблема в продакшене",
+                    "warning" or "pitfall" => "Частые ошибки",
+                    "practice" or "example" => "Практическая задача",
+                    "tip" => "Практическая рекомендация",
+                    _ => "Примечание"
                 };
                 var title = string.IsNullOrEmpty(customTitle) ? defaultTitle : customTitle;
                 var innerMd = string.Join("\n", quoteLines.Skip(1));

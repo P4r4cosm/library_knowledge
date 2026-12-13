@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 355" font-family="Consolas, monospace">
+  <rect width="760" height="355" fill="#fcfcf7" stroke="#888" stroke-width="1.5"/>
+  <rect x="0" y="0" width="760" height="28" fill="#1a355b"/>
+  <text x="12" y="19" fill="#fff" font-size="13" font-weight="bold">Топологии кэширования: In-Memory (в сервисе) vs Redis vs L1 + L2</text>
+
+  <!-- Column 1: In-Memory -->
+  <rect x="14" y="42" width="234" height="224" fill="#eef4fc" stroke="#1a355b" stroke-width="1.5"/>
+  <rect x="14" y="42" width="234" height="24" fill="#d3e2f5"/>
+  <text x="131" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#122845">1. In-Memory (IMemoryCache)</text>
+
+  <rect x="26" y="76" width="98" height="58" fill="#ffffff" stroke="#1a355b"/>
+  <text x="75" y="92" text-anchor="middle" font-size="10" font-weight="bold">Pod #1</text>
+  <rect x="34" y="99" width="82" height="26" fill="#eef8ee" stroke="#2e7d32"/>
+  <text x="75" y="116" text-anchor="middle" font-size="9" fill="#145217">RAM: v1 (old)</text>
+
+  <rect x="136" y="76" width="100" height="58" fill="#ffffff" stroke="#1a355b"/>
+  <text x="186" y="92" text-anchor="middle" font-size="10" font-weight="bold">Pod #2</text>
+  <rect x="144" y="99" width="84" height="26" fill="#fffce0" stroke="#cc7700"/>
+  <text x="186" y="116" text-anchor="middle" font-size="9" fill="#8f4700">RAM: v2 (new)</text>
+
+  <text x="26" y="154" font-size="9.5" fill="#145217">+ Латентность ~50 ns</text>
+  <text x="26" y="170" font-size="9.5" fill="#145217">+ Нет сети и сериализации</text>
+  <text x="26" y="186" font-size="9.5" fill="#145217">+ 0 внешних зависимостей</text>
+  <text x="26" y="206" font-size="9.5" fill="#9c1111">- Разные данные на подах</text>
+  <text x="26" y="222" font-size="9.5" fill="#9c1111">- Память × N реплик (GC)</text>
+  <text x="26" y="238" font-size="9.5" fill="#9c1111">- Пуст после рестарта</text>
+
+  <!-- Column 2: Redis -->
+  <rect x="262" y="42" width="236" height="224" fill="#fff4f2" stroke="#c62828" stroke-width="1.5"/>
+  <rect x="262" y="42" width="236" height="24" fill="#f7d7d4"/>
+  <text x="380" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#8c1111">2. Внешний Redis (L2)</text>
+
+  <rect x="276" y="74" width="92" height="32" fill="#ffffff" stroke="#555"/>
+  <text x="322" y="94" text-anchor="middle" font-size="10" font-weight="bold">Pod #1</text>
+
+  <rect x="392" y="74" width="92" height="32" fill="#ffffff" stroke="#555"/>
+  <text x="438" y="94" text-anchor="middle" font-size="10" font-weight="bold">Pod #2</text>
+
+  <line x1="322" y1="106" x2="365" y2="126" stroke="#c62828" stroke-width="1.6"/>
+  <line x1="438" y1="106" x2="395" y2="126" stroke="#c62828" stroke-width="1.6"/>
+
+  <rect x="292" y="126" width="176" height="34" fill="#ffffff" stroke="#c62828" stroke-width="1.8"/>
+  <text x="380" y="142" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#b71c1c">Redis Cluster</text>
+  <text x="380" y="155" text-anchor="middle" font-size="8.8" fill="#333">Общее состояние: v2 (0.5-2ms)</text>
+
+  <text x="274" y="178" font-size="9.5" fill="#145217">+ Консистентно для всех подов</text>
+  <text x="274" y="194" font-size="9.5" fill="#145217">+ Переживает деплой сервисов</text>
+  <text x="274" y="210" font-size="9.5" fill="#145217">+ INCR, Sets, Locks, Pub/Sub</text>
+  <text x="274" y="228" font-size="9.5" fill="#9c1111">- Сетевой RTT + JSON/MsgPack</text>
+  <text x="274" y="244" font-size="9.5" fill="#9c1111">- Внешняя точка отказа</text>
+
+  <!-- Column 3: Multi-level L1 + L2 -->
+  <rect x="512" y="42" width="234" height="224" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.5"/>
+  <rect x="512" y="42" width="234" height="24" fill="#cde8cf"/>
+  <text x="629" y="58" text-anchor="middle" font-size="11" font-weight="bold" fill="#145217">3. Гибрид L1 + L2 (Backplane)</text>
+
+  <rect x="524" y="74" width="98" height="44" fill="#ffffff" stroke="#2e7d32"/>
+  <text x="573" y="90" text-anchor="middle" font-size="9.5" font-weight="bold">Pod #1</text>
+  <text x="573" y="106" text-anchor="middle" font-size="8.8" fill="#145217">L1 RAM (15-30s)</text>
+
+  <rect x="634" y="74" width="100" height="44" fill="#ffffff" stroke="#2e7d32"/>
+  <text x="684" y="90" text-anchor="middle" font-size="9.5" font-weight="bold">Pod #2</text>
+  <text x="684" y="106" text-anchor="middle" font-size="8.8" fill="#145217">L1 RAM (15-30s)</text>
+
+  <line x1="573" y1="118" x2="612" y2="138" stroke="#2e7d32" stroke-width="1.6"/>
+  <line x1="684" y1="118" x2="646" y2="138" stroke="#2e7d32" stroke-width="1.6"/>
+
+  <rect x="536" y="138" width="186" height="36" fill="#fffce0" stroke="#cc7700" stroke-width="1.6"/>
+  <text x="629" y="153" text-anchor="middle" font-size="10" font-weight="bold" fill="#8f4700">L2 Redis (10-30m)</text>
+  <text x="629" y="167" text-anchor="middle" font-size="8.8" fill="#333">+ Pub/Sub сброс L1 по всем подам</text>
+
+  <text x="524" y="194" font-size="9.5" fill="#145217">+ Скорость RAM на частых хитах</text>
+  <text x="524" y="210" font-size="9.5" fill="#145217">+ Защита БД при холодном старте</text>
+  <text x="524" y="226" font-size="9.5" fill="#145217">+ Снимает 95% нагрузки с Redis</text>
+  <text x="524" y="244" font-size="9.5" fill="#8f4700">! Требует короткий L1 TTL или</text>
+  <text x="524" y="257" font-size="9.5" fill="#8f4700">  Backplane-инвалидацию</text>
+
+  <!-- Footer -->
+  <rect x="14" y="280" width="732" height="60" fill="#f3f2e8" stroke="#888"/>
+  <text x="26" y="300" font-size="10.5" font-weight="bold" fill="#1a355b">Ключевое правило выбора:</text>
+  <text x="26" y="318" font-size="10" fill="#222">• Нужна общая истина между подами, переживание рестартов или счётчики/блокировки → Redis.</text>
+  <text x="26" y="333" font-size="10" fill="#222">• Маленькие горячие read-only данные с допустимым устареванием на 10-60 сек → In-Memory (или L1 + L2).</text>
+</svg>

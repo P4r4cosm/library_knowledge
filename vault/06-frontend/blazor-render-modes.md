@@ -22,7 +22,7 @@ summary: "Как работают 4 режима рендеринга Blazor Web
 | Режим | Где крутится C# | Сеть / Память | Главный подвох |
 | :--- | :--- | :--- | :--- |
 | **Static SSR** (по умолчанию!) | Сервер (только HTML) | 0 RAM на сессию, мгновенный TTFB | `@onclick` не работает! Для динамики используйте `<form>` (Enhanced Navigation) и `[StreamRendering]` |
-| **`InteractiveServer`** | Сервер (через SignalR WebSocket) | ~200–500 КБ RAM на пользователя (**Circuit**) | В [[openshift-kubernetes|OpenShift]] при >1 реплике нужны **Sticky Sessions** (или Azure SignalR / Redis) + при обрыве интернета в метро появляется баннер реконнекта! |
+| **`InteractiveServer`** | Сервер (через SignalR WebSocket) | ~200–500 КБ RAM на пользователя (**Circuit**) | В [[openshift-kubernetes|OpenShift]] при >1 реплике нужны **Sticky Sessions** (или Azure SignalR / Redis) + при нестабильном мобильном интернете появляется экран реконнекта |
 | **`InteractiveWebAssembly`** | Браузер (WASM) | 0 RAM на сервере, скачивает рантайм 2–5 МБ | Нет прямого доступа к БД — нужен HTTP API + аккуратная [[auth-oidc-bff|авторизация через BFF]] |
 | **`InteractiveAuto`** | 1-й раз Server → потом WASM | Быстрый старт + разгрузка сервера | Код компонента выполняется **в двух разных средах** — сервисы данных обязаны прятаться за интерфейсом (`ServerImpl → DbContext`, `ClientImpl → HttpClient`)! |
 

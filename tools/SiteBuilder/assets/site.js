@@ -2,7 +2,44 @@
   "use strict";
 
   const READ_KEY = "netkb_read_notes_v1";
+  const THEME_KEY = "netkb_theme_v1";
   const rootPrefix = document.documentElement.dataset.rootPrefix || "";
+
+  // ---------------- Theme Switcher (Light / Dark) ----------------
+  function getPreferredTheme() {
+    try {
+      const saved = localStorage.getItem(THEME_KEY);
+      if (saved === "light" || saved === "dark") return saved;
+    } catch {}
+    return window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  }
+
+  const themeListeners = [];
+
+  function applyTheme(theme) {
+    document.documentElement.dataset.theme = theme;
+    try {
+      localStorage.setItem(THEME_KEY, theme);
+    } catch {}
+    const btn = document.getElementById("theme-toggle-btn");
+    if (btn) {
+      btn.textContent = theme === "dark" ? "[ ☀ Светлая ]" : "[ ☾ Тёмная ]";
+      btn.title = theme === "dark" ? "Переключить на светлую тему" : "Переключить на тёмную тему";
+    }
+    themeListeners.forEach((fn) => fn(theme));
+  }
+
+  applyTheme(getPreferredTheme());
+
+  const themeBtn = document.getElementById("theme-toggle-btn");
+  if (themeBtn) {
+    themeBtn.addEventListener("click", () => {
+      const current = document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  }
 
   // ---------------- Read Progress (localStorage) ----------------
   function getReadSet() {
@@ -39,13 +76,13 @@
 
     const pill = document.getElementById("progress-pill");
     if (pill && total > 0) {
-      pill.textContent = `Изучено: ${done}/${total}`;
+      pill.textContent = `Прочитано: ${done}/${total}`;
     }
 
     const homeProg = document.getElementById("home-progress-text");
     if (homeProg && total > 0) {
       const pct = Math.round((done / total) * 100);
-      homeProg.textContent = `${done} из ${total} статей (${pct}%)`;
+      homeProg.textContent = `${done} из ${total} (${pct}%)`;
     }
 
     const chk = document.getElementById("note-read-checkbox");
@@ -171,7 +208,7 @@
     const terms = q.split(/\s+/).filter(Boolean);
     let matches;
     if (!terms.length) {
-      matches = searchIndex.slice(0, 12);
+      matches = searchIndex.slice(0, 14);
     } else {
       matches = searchIndex
         .map((item) => {
@@ -193,7 +230,7 @@
     }
 
     if (!matches.length) {
-      searchResults.innerHTML = `<p style="padding:10px;font-family:monospace;color:#666;">Ничего не найдено по запросу "${escapeHtml(q)}".</p>`;
+      searchResults.innerHTML = `<p style="padding:10px;font-family:monospace;color:var(--text-muted);">Ничего не найдено по запросу "${escapeHtml(q)}".</p>`;
       return;
     }
 
@@ -248,11 +285,33 @@
     }
   });
 
-  // ---------------- Interactive Knowledge Graph (Obsidian-style Canvas 2D) ----------------
+  // ---------------- Interactive Knowledge Graph (Obsidian-style, Theme-Aware) ----------------
+  function readGraphPalette() {
+    const cs = getComputedStyle(document.documentElement);
+    const get = (v, fb) => (cs.getPropertyValue(v) || "").trim() || fb;
+    return {
+      bg: get("--graph-bg", "#fafaf5"),
+      dot: get("--graph-dot", "#dcdad0"),
+      edge: get("--graph-edge", "rgba(95,95,88,0.34)"),
+      edgeDim: get("--graph-edge-dim", "rgba(120,120,110,0.10)"),
+      edgeActive: get("--graph-edge-active", "#c62828"),
+      label: get("--graph-label", "#1c1c18"),
+      labelBg: get("--graph-label-bg", "rgba(250,250,245,0.88)"),
+      nodeStroke: get("--graph-node-stroke", "#ffffff"),
+      nodeFocus: get("--graph-node-focus", "#111111"),
+      readRing: get("--graph-read-ring", "#1b8a24"),
+    };
+  }
+
   function initGraph(canvas, graphData, options) {
     const ctx = canvas.getContext("2d");
     const isLocal = !!options.localNoteId;
     const readSet = getReadSet();
+    let palette = readGraphPalette();
+
+    themeListeners.push(() => {
+      palette = readGraphPalette();
+    });
 
     let allNodes = graphData.nodes.map((n) => ({ ...n }));
     let allEdges = graphData.edges.map((e) => ({ ...e }));
@@ -269,18 +328,20 @@
     }
 
     const enabledSections = new Set(allNodes.map((n) => n.section));
+    let filterQuery = "";
+    let showLabelsMode = "always"; // "always" | "hover"
 
-    let width = 300;
-    let height = 220;
+    let width = 320;
+    let height = 240;
     let dpr = window.devicePixelRatio || 1;
-    let scale = isLocal ? 1.0 : 0.92;
+    let scale = 1.0;
     let offsetX = 0;
     let offsetY = 0;
 
     function resize() {
       const rect = canvas.parentElement.getBoundingClientRect();
       width = Math.max(240, rect.width);
-      height = Math.max(180, rect.height);
+      height = Math.max(190, rect.height);
       canvas.width = Math.round(width * dpr);
       canvas.height = Math.round(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -288,19 +349,37 @@
     resize();
     window.addEventListener("resize", resize);
 
-    // Deterministic radial-grouped initial layout so graph settles fast
+    // Deterministic spacious clustered initial layout by section
     const sections = Array.from(enabledSections).sort();
+    const sectionAnchors = new Map();
+    sections.forEach((sec, idx) => {
+      const angle = (idx / Math.max(1, sections.length)) * Math.PI * 2 - Math.PI / 2;
+      const clusterRadius = isLocal ? 0 : 255;
+      sectionAnchors.set(sec, {
+        x: Math.cos(angle) * clusterRadius,
+        y: Math.sin(angle) * clusterRadius,
+      });
+    });
+
+    const sectionCounters = new Map();
     allNodes.forEach((n, i) => {
       if (isLocal && n.id === options.localNoteId) {
         n.x = 0;
         n.y = 0;
+      } else if (isLocal) {
+        const total = Math.max(1, allNodes.length - 1);
+        const angle = (i / total) * Math.PI * 2;
+        const r = 92 + (i % 2) * 24;
+        n.x = Math.cos(angle) * r;
+        n.y = Math.sin(angle) * r;
       } else {
-        const sIdx = Math.max(0, sections.indexOf(n.section));
-        const baseAngle = (sIdx / Math.max(1, sections.length)) * Math.PI * 2;
-        const spread = (i % 7) * 0.25 - 0.7;
-        const radius = isLocal ? 75 + (i % 3) * 18 : 130 + (i % 4) * 45;
-        n.x = Math.cos(baseAngle + spread) * radius;
-        n.y = Math.sin(baseAngle + spread) * radius;
+        const anchor = sectionAnchors.get(n.section) || { x: 0, y: 0 };
+        const count = sectionCounters.get(n.section) || 0;
+        sectionCounters.set(n.section, count + 1);
+        const localAngle = count * 2.39996; // golden angle spiral inside cluster
+        const localR = 32 + Math.sqrt(count) * 34;
+        n.x = anchor.x + Math.cos(localAngle) * localR;
+        n.y = anchor.y + Math.sin(localAngle) * localR;
       }
       n.vx = 0;
       n.vy = 0;
@@ -326,6 +405,11 @@
       });
     }
 
+    function nodeRadius(n) {
+      if (isLocal && n.id === options.localNoteId) return 9.5;
+      return Math.min(11.5, 5.2 + Math.sqrt(n.degree || 1) * 1.45);
+    }
+
     function toWorld(sx, sy) {
       return {
         x: (sx - width / 2 - offsetX) / scale,
@@ -338,7 +422,7 @@
       const nodes = visibleNodes();
       for (let i = nodes.length - 1; i >= 0; i--) {
         const n = nodes[i];
-        const r = nodeRadius(n) + 5;
+        const r = nodeRadius(n) + 7 / Math.max(0.5, scale);
         const dx = p.x - n.x;
         const dy = p.y - n.y;
         if (dx * dx + dy * dy <= r * r) return n;
@@ -346,18 +430,34 @@
       return null;
     }
 
-    function nodeRadius(n) {
-      if (isLocal && n.id === options.localNoteId) return 9;
-      return Math.min(11, 5 + Math.sqrt(n.degree || 1) * 1.3);
+    function fitToView() {
+      const nodes = visibleNodes();
+      if (!nodes.length) return;
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const n of nodes) {
+        if (n.x < minX) minX = n.x;
+        if (n.x > maxX) maxX = n.x;
+        if (n.y < minY) minY = n.y;
+        if (n.y > maxY) maxY = n.y;
+      }
+      const pad = isLocal ? 58 : 85;
+      const spanX = Math.max(120, maxX - minX + pad * 2);
+      const spanY = Math.max(120, maxY - minY + pad * 2);
+      scale = Math.max(0.42, Math.min(1.35, Math.min(width / spanX, height / spanY)));
+      const cx = (minX + maxX) / 2;
+      const cy = (minY + maxY) / 2;
+      offsetX = -cx * scale;
+      offsetY = -cy * scale;
     }
 
     function stepPhysics() {
       const nodes = visibleNodes();
       const edges = visibleEdges();
-      const repulse = isLocal ? 1800 : 3200;
-      const springLen = isLocal ? 78 : 96;
-      const springK = 0.025;
-      const gravity = isLocal ? 0.015 : 0.008;
+      const repulse = isLocal ? 4200 : 11500;
+      const springLen = isLocal ? 105 : 155;
+      const springK = isLocal ? 0.028 : 0.014;
+      const clusterK = isLocal ? 0 : 0.012;
+      const gravity = isLocal ? 0.012 : 0.004;
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -365,9 +465,14 @@
           const b = nodes[j];
           let dx = a.x - b.x;
           let dy = a.y - b.y;
-          let dist2 = dx * dx + dy * dy + 1;
-          let force = repulse / dist2;
+          let dist2 = dx * dx + dy * dy + 16;
           let dist = Math.sqrt(dist2);
+          let force = repulse / dist2;
+          // Extra short-range spacing so labels don't pile up on top of each other
+          const minSpace = isLocal ? 65 : 88;
+          if (dist < minSpace) {
+            force += (minSpace - dist) * 0.12;
+          }
           let fx = (dx / dist) * force;
           let fy = (dy / dist) * force;
           a.vx += fx;
@@ -399,38 +504,37 @@
           n.vy = 0;
           continue;
         }
+        // Gentle pull toward section cluster anchor keeps topics grouped like Obsidian
+        const anchor = sectionAnchors.get(n.section);
+        if (anchor && clusterK > 0) {
+          n.vx += (anchor.x - n.x) * clusterK;
+          n.vy += (anchor.y - n.y) * clusterK;
+        }
         n.vx += -n.x * gravity;
         n.vy += -n.y * gravity;
-        n.vx *= 0.84;
-        n.vy *= 0.84;
-        n.x += Math.max(-14, Math.min(14, n.vx));
-        n.y += Math.max(-14, Math.min(14, n.vy));
+        n.vx *= 0.80;
+        n.vy *= 0.80;
+        n.x += Math.max(-18, Math.min(18, n.vx));
+        n.y += Math.max(-18, Math.min(18, n.vy));
       }
     }
 
     function draw() {
-      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = palette.bg;
+      ctx.fillRect(0, 0, width, height);
 
-      // Subtle classic graph-paper grid
-      ctx.save();
-      ctx.strokeStyle = "#f0efe7";
-      ctx.lineWidth = 1;
-      const grid = 28 * scale;
-      if (grid >= 12) {
-        const gx0 = ((width / 2 + offsetX) % grid + grid) % grid;
-        const gy0 = ((height / 2 + offsetY) % grid + grid) % grid;
-        ctx.beginPath();
-        for (let x = gx0; x < width; x += grid) {
-          ctx.moveTo(x, 0);
-          ctx.lineTo(x, height);
+      // Subtle minimal dot backdrop (no loud grid lines!)
+      const dotSpacing = 32 * scale;
+      if (dotSpacing >= 14) {
+        ctx.fillStyle = palette.dot;
+        const gx0 = ((width / 2 + offsetX) % dotSpacing + dotSpacing) % dotSpacing;
+        const gy0 = ((height / 2 + offsetY) % dotSpacing + dotSpacing) % dotSpacing;
+        for (let x = gx0; x < width; x += dotSpacing) {
+          for (let y = gy0; y < height; y += dotSpacing) {
+            ctx.fillRect(Math.round(x), Math.round(y), 1.5, 1.5);
+          }
         }
-        for (let y = gy0; y < height; y += grid) {
-          ctx.moveTo(0, y);
-          ctx.lineTo(width, y);
-        }
-        ctx.stroke();
       }
-      ctx.restore();
 
       ctx.save();
       ctx.translate(width / 2 + offsetX, height / 2 + offsetY);
@@ -439,6 +543,8 @@
       const nodes = visibleNodes();
       const edges = visibleEdges();
       const active = hovered || selected;
+      const q = filterQuery.trim().toLowerCase();
+
       const activeNeighbors = new Set();
       if (active) {
         activeNeighbors.add(active.id);
@@ -448,67 +554,113 @@
         });
       }
 
-      // Edges
+      const queryMatches = new Set();
+      if (q) {
+        nodes.forEach((n) => {
+          if ((n.title + " " + (n.shortTitle || "") + " " + (n.sectionTitle || "")).toLowerCase().includes(q)) {
+            queryMatches.add(n.id);
+          }
+        });
+      }
+
+      // 1. Edges
       for (const e of edges) {
         const a = nodeMap.get(e.source);
         const b = nodeMap.get(e.target);
         if (!a || !b) continue;
         const highlighted = active && (e.source === active.id || e.target === active.id);
+        const dimmed = (active && !highlighted) || (q && !queryMatches.has(a.id) && !queryMatches.has(b.id));
+
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
-        ctx.strokeStyle = highlighted ? "#cc2200" : active ? "rgba(130,130,120,0.22)" : "rgba(105,105,95,0.45)";
-        ctx.lineWidth = highlighted ? 1.8 : 1;
+        ctx.strokeStyle = highlighted ? palette.edgeActive : dimmed ? palette.edgeDim : palette.edge;
+        ctx.lineWidth = highlighted ? 2 / scale : 1 / Math.max(0.7, scale);
         ctx.stroke();
       }
 
-      // Nodes
+      // 2. Nodes
       for (const n of nodes) {
         const r = nodeRadius(n);
         const isFocus = active && n.id === active.id;
-        const isDim = active && !activeNeighbors.has(n.id);
+        const isNeighbor = active && activeNeighbors.has(n.id);
         const isCurrent = isLocal && n.id === options.localNoteId;
+        const isMatch = q && queryMatches.has(n.id);
+        const isDim = (active && !isNeighbor) || (q && !isMatch && !isFocus);
         const isRead = readSet.has(n.id);
 
-        ctx.globalAlpha = isDim ? 0.25 : 1.0;
+        ctx.globalAlpha = isDim ? 0.18 : 1.0;
 
         if (isRead) {
           ctx.beginPath();
-          ctx.arc(n.x, n.y, r + 3, 0, Math.PI * 2);
-          ctx.strokeStyle = "#1b8a24";
+          ctx.arc(n.x, n.y, r + 3.2, 0, Math.PI * 2);
+          ctx.strokeStyle = palette.readRing;
           ctx.lineWidth = 2;
           ctx.stroke();
         }
 
         ctx.beginPath();
-        ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
-        ctx.fillStyle = isCurrent ? "#cc0000" : n.color || "#1a355b";
+        ctx.arc(n.x, n.y, isFocus ? r + 1.5 : r, 0, Math.PI * 2);
+        ctx.fillStyle = isCurrent ? "#d32f2f" : n.color || "#3b6eb5";
         ctx.fill();
-        ctx.strokeStyle = isFocus ? "#000000" : "#ffffff";
-        ctx.lineWidth = isFocus ? 2.2 : 1.2;
+        ctx.strokeStyle = isFocus || isMatch ? palette.nodeFocus : palette.nodeStroke;
+        ctx.lineWidth = isFocus || isMatch ? 2.2 : 1.3;
         ctx.stroke();
 
-        // Labels
-        const showLabel = isLocal || scale >= 0.72 || isFocus || (active && activeNeighbors.has(n.id));
-        if (showLabel) {
-          ctx.font = (isFocus || isCurrent ? "bold " : "") + "11px Consolas, monospace";
-          ctx.fillStyle = isFocus ? "#000000" : "#222220";
-          ctx.textAlign = "center";
-          ctx.fillText(n.shortTitle || n.title, n.x, n.y + r + 12);
-        }
+        ctx.globalAlpha = 1.0;
+      }
+
+      // 3. Labels drawn in a separate pass ON TOP of all nodes & edges with clean readable pill!
+      const fontSize = Math.max(9.5, Math.min(12.5, 11.5 / Math.sqrt(Math.max(0.55, scale))));
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+
+      for (const n of nodes) {
+        const isFocus = active && n.id === active.id;
+        const isNeighbor = active && activeNeighbors.has(n.id);
+        const isCurrent = isLocal && n.id === options.localNoteId;
+        const isMatch = q && queryMatches.has(n.id);
+        const isDim = (active && !isNeighbor) || (q && !isMatch && !isFocus);
+
+        const shouldDraw =
+          isFocus ||
+          isNeighbor ||
+          isCurrent ||
+          isMatch ||
+          (showLabelsMode === "always" && (isLocal || scale >= 0.56));
+
+        if (!shouldDraw) continue;
+
+        const r = nodeRadius(n);
+        const text = n.shortTitle || n.title;
+        ctx.font = `${isFocus || isCurrent || isMatch ? "bold " : ""}${fontSize.toFixed(1)}px Consolas, Verdana, sans-serif`;
+        const metrics = ctx.measureText(text);
+        const padX = 4;
+        const padY = 2;
+        const boxW = metrics.width + padX * 2;
+        const boxH = fontSize + padY * 2;
+        const ty = n.y + r + 5;
+
+        ctx.globalAlpha = isDim ? 0.16 : 0.96;
+        ctx.fillStyle = palette.labelBg;
+        ctx.fillRect(n.x - boxW / 2, ty - padY, boxW, boxH);
+
+        ctx.fillStyle = palette.label;
+        ctx.fillText(text, n.x, ty);
         ctx.globalAlpha = 1.0;
       }
 
       ctx.restore();
     }
 
-    // Warmup physics so initial frame is readable
-    for (let i = 0; i < 90; i++) stepPhysics();
+    // Settle layout cleanly before first render, then auto-fit viewport!
+    for (let i = 0; i < 160; i++) stepPhysics();
+    fitToView();
 
     let frame = 0;
     function loop() {
       frame++;
-      if (frame < 240 || dragged) {
+      if (frame < 120 || dragged) {
         stepPhysics();
       }
       draw();
@@ -541,7 +693,7 @@
         const w = toWorld(p.x, p.y);
         dragged.x = w.x;
         dragged.y = w.y;
-        frame = Math.min(frame, 160);
+        frame = Math.min(frame, 80);
       } else if (panning) {
         pointerMoved = true;
         offsetX = p.x - panStart.x;
@@ -581,22 +733,21 @@
       (e) => {
         e.preventDefault();
         const factor = e.deltaY < 0 ? 1.12 : 0.89;
-        scale = Math.max(0.35, Math.min(2.6, scale * factor));
+        scale = Math.max(0.32, Math.min(2.6, scale * factor));
       },
       { passive: false }
     );
 
-    // Inspector & controls for global graph
     const inspector = document.getElementById("graph-inspector");
     function showInspector(n) {
       if (!inspector) return;
       const isRead = readSet.has(n.id);
       inspector.innerHTML = `
-        <div style="font-family:monospace;font-size:11px;color:#555;">[${escapeHtml(n.sectionTitle)}] ${isRead ? "✓ Изучено" : ""}</div>
+        <div style="font-family:monospace;font-size:11px;color:var(--text-muted);">[${escapeHtml(n.sectionTitle)}] ${isRead ? "✓ Прочитано" : ""}</div>
         <div style="font-weight:bold;margin:3px 0 5px;">${escapeHtml(n.title)}</div>
-        <div style="font-size:12px;color:#333;margin-bottom:7px;">${escapeHtml(n.summary || "")}</div>
-        <div style="font-family:monospace;font-size:11px;margin-bottom:8px;">Связей: ${n.degree}</div>
-        <a href="${rootPrefix}${n.url}" class="graph-btn" style="display:inline-block;text-decoration:none;color:#0033aa;font-weight:bold;">[ Открыть статью → ]</a>
+        <div style="font-size:12px;color:var(--text-main);margin-bottom:7px;">${escapeHtml(n.summary || "")}</div>
+        <div style="font-family:monospace;font-size:11px;margin-bottom:8px;color:var(--text-muted);">Связей: ${n.degree}</div>
+        <a href="${rootPrefix}${n.url}" class="graph-btn" style="display:inline-block;text-decoration:none;font-weight:bold;">[ Открыть статью → ]</a>
       `;
       inspector.classList.add("visible");
     }
@@ -608,14 +759,25 @@
       const zoomIn = document.getElementById("graph-zoom-in");
       const zoomOut = document.getElementById("graph-zoom-out");
       const reset = document.getElementById("graph-reset");
+      const labelsToggle = document.getElementById("graph-labels-toggle");
+      const filterInput = document.getElementById("graph-filter-input");
+
       if (zoomIn) zoomIn.addEventListener("click", () => (scale = Math.min(2.6, scale * 1.2)));
-      if (zoomOut) zoomOut.addEventListener("click", () => (scale = Math.max(0.35, scale / 1.2)));
+      if (zoomOut) zoomOut.addEventListener("click", () => (scale = Math.max(0.32, scale / 1.2)));
       if (reset) {
         reset.addEventListener("click", () => {
-          scale = 0.92;
-          offsetX = 0;
-          offsetY = 0;
-          frame = 0;
+          fitToView();
+        });
+      }
+      if (labelsToggle) {
+        labelsToggle.addEventListener("click", () => {
+          showLabelsMode = showLabelsMode === "always" ? "hover" : "always";
+          labelsToggle.textContent = showLabelsMode === "always" ? "[ Подписи: вкл ]" : "[ Подписи: при наведении ]";
+        });
+      }
+      if (filterInput) {
+        filterInput.addEventListener("input", () => {
+          filterQuery = filterInput.value;
         });
       }
 
@@ -642,7 +804,7 @@
             const s = cb.dataset.section;
             if (cb.checked) enabledSections.add(s);
             else enabledSections.delete(s);
-            frame = 120;
+            frame = 70;
           });
         });
       }

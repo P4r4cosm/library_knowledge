@@ -24,7 +24,7 @@ summary: "Как расследовать утечку памяти, 100% CPU и
 
 ## Как снять диагностику в живом контейнере OpenShift / K8s
 
-Проблема современных [[docker-for-dotnet|Chiseled-образов]]: внутри контейнера **нет ни `bash`, ни `dotnet-dump`**! Есть два чистых способа уровня Senior:
+Проблема современных [[docker-for-dotnet|Chiseled-образов]]: внутри контейнера **нет ни `bash`, ни `dotnet-dump`**. Есть два рабочих способа:
 1. **Ephemeral Debug Container (Kubernetes 1.25+ / OpenShift 4.12+):** подключаете временный контейнер с утилитами в **то же PID-пространство и общую `/tmp`** (где лежит диагностический сокет `dotnet-diagnostic-<pid>-*-socket`!):
    ```bash
    oc debug pod/orders-api-7d9f --image=mcr.microsoft.com/dotnet/sdk:10.0 --target=orders-api

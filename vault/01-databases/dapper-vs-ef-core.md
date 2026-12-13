@@ -61,7 +61,7 @@ public async Task<IReadOnlyList<CustomerStatsDto>> GetTopCustomersAsync(
 | **Типобезопасность при рефакторинге** | Ошибка компиляции при переименовании свойства | Упадёт только в рантайме (нужны [[testing-xunit-testcontainers|интеграционные тесты]]!) |
 | **Скорость на простых чтениях** | Почти догнал Dapper при `AsNoTracking` + `CompileAsyncQuery` | Максимально близко к чистому `DbDataReader` |
 
-## Золотой паттерн Senior-разработчика: гибрид (EF Core + Dapper)
+## Гибридный подход: EF Core на запись + Dapper на чтение
 
 Не нужно выбирать «либо/либо»! В архитектуре с разделением чтения и записи (см. [[architecture-vsa-clean-modmonolith|VSA / CQRS]]) идеальная связка:
 - **Команды (Write-side):** EF Core — инварианты, Change Tracker, `SaveChanges`, [[transactional-outbox|Transactional Outbox]], миграции.

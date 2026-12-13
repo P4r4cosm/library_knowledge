@@ -2,8 +2,7 @@
 title: "Аутентификация: OAuth 2.0, OIDC, JWT vs Cookies и паттерн BFF для Blazor/SPA"
 short_title: "OAuth 2.0, OIDC и BFF"
 section: "05-backend-aspnet"
-order: 4
-level: "Senior"
+order: 5
 read_time: "7 мин"
 logos: ["dotnet", "blazor", "angular"]
 tags: ["auth", "oauth2", "oidc", "jwt", "bff", "security", "cookies"]

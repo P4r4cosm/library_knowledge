@@ -470,7 +470,7 @@ class Program
 
         sb.AppendLine($"""
               <div class="sidebar-footer">
-                <div><a href="{rootPrefix}index.html">Главная</a> · <a href="{rootPrefix}roadmap.html">Роадмап</a> · <a href="{rootPrefix}graph.html">Граф</a></div>
+                <div><a href="{rootPrefix}index.html">Главная</a> · <a href="{rootPrefix}roadmap.html">Карта тем</a> · <a href="{rootPrefix}graph.html">Граф</a></div>
                 <div style="margin-top:5px;"><a href="{RepoUrl}" target="_blank" rel="noopener">GitHub Repo &amp; Примеры кода ↗</a></div>
                 <div style="margin-top:4px;">Vault совместим с Obsidian.</div>
               </div>
@@ -487,13 +487,14 @@ class Program
             <header class="topbar">
               <div class="topbar-left">
                 <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Меню">[ ≡ ]</button>
-                <a href="{rootPrefix}index.html" class="site-brand">NET.KB<span class="brand-sub">// Middle → Senior .NET Handbook</span></a>
+                <a href="{rootPrefix}index.html" class="site-brand">NET.KB<span class="brand-sub">// Технический справочник (.NET / Web / Infra)</span></a>
               </div>
               <nav class="topbar-nav">
-                <span id="progress-pill" class="progress-pill">Изучено: 0/0</span>
+                <span id="progress-pill" class="progress-pill">Прочитано: 0/0</span>
                 <a href="{rootPrefix}graph.html">[ Граф ]</a>
-                <a href="{rootPrefix}roadmap.html" class="hide-mobile">[ Роадмап ]</a>
-                <button type="button" id="random-note-btn" class="hide-mobile" title="Случайная статья">[ ? Случайная ]</button>
+                <a href="{rootPrefix}roadmap.html" class="hide-mobile">[ Карта тем ]</a>
+                <button type="button" id="random-note-btn" class="hide-mobile" title="Случайная статья">[ Случайная ]</button>
+                <button type="button" id="theme-toggle-btn" title="Переключить тему">[ ☾ Тёмная ]</button>
                 <button type="button" data-open-search title="Поиск (Ctrl+K)">[ Поиск ]</button>
               </nav>
             </header>
@@ -526,7 +527,17 @@ class Program
             <head>
               <meta charset="utf-8">
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
+              <meta name="color-scheme" content="light dark">
               <title>{{WebUtility.HtmlEncode(pageTitle)}} — NET.KB</title>
+              <script>
+                (function () {
+                  try {
+                    var t = localStorage.getItem('netkb_theme_v1');
+                    if (!t) t = matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light';
+                    document.documentElement.dataset.theme = t;
+                  } catch (e) { }
+                })();
+              </script>
               <link rel="stylesheet" href="{{rootPrefix}}assets/vendor/vs.min.css">
               <link rel="stylesheet" href="{{rootPrefix}}assets/site.css">
             </head>
@@ -645,7 +656,7 @@ class Program
               <header class="article-header">
                 <h1>{WebUtility.HtmlEncode(note.Title)}</h1>
                 <div class="article-meta">
-                  <span class="meta-badge">Уровень: {WebUtility.HtmlEncode(note.Level)}</span>
+                  <span class="meta-badge">Раздел: {WebUtility.HtmlEncode(secTitle)}</span>
                   <span class="meta-badge">Чтение: ~{WebUtility.HtmlEncode(note.ReadTime)}</span>
                   <label class="read-toggle-label">
                     <input type="checkbox" id="note-read-checkbox" data-note-id="{note.Slug}">
@@ -705,11 +716,11 @@ class Program
         var totalEdges = articles.Sum(a => a.OutgoingLinks.Count);
         return $"""
             <div class="callout callout-info">
-              <div class="callout-title">[ Статус базы знаний ]</div>
+              <div class="callout-title">[ Сводка ]</div>
               <p>
-                Статей в базе: <b>{articles.Count}</b> · Перекрёстных связей (графа): <b>{totalEdges}</b> ·
-                Твой прогресс (в браузере): <b id="home-progress-text">0 из {articles.Count}</b> ·
-                <a href="graph.html"><b>Открыть граф знаний (как в Obsidian) →</b></a>
+                Статей: <b>{articles.Count}</b> · Связей в графе: <b>{totalEdges}</b> ·
+                Отмечено прочитанными (локально): <b id="home-progress-text">0 из {articles.Count}</b> ·
+                <a href="graph.html"><b>Открыть граф связей →</b></a>
               </p>
             </div>
             """;
@@ -745,17 +756,18 @@ class Program
     {
         var mainHtml = """
             <header class="article-header">
-              <h1>Граф знаний (Obsidian-style)</h1>
+              <h1>Граф связей между статьями</h1>
               <div class="article-meta">
-                <span class="meta-badge">Тап / клик по узлу — инфо; повторный клик — открыть статью</span>
-                <span class="meta-badge">Зелёная обводка — уже прочитано</span>
+                <span class="meta-badge">Клик по узлу — карточка и подсветка связей · Повторный клик — переход к статье</span>
+                <span class="meta-badge">Зелёная обводка — отмечено прочитанным</span>
               </div>
             </header>
             <div class="graph-controls">
-              <button type="button" id="graph-zoom-in" class="graph-btn">[ + Приблизить ]</button>
-              <button type="button" id="graph-zoom-out" class="graph-btn">[ - Отдалить ]</button>
-              <button type="button" id="graph-reset" class="graph-btn">[ Сброс ]</button>
-              <span>Перетаскивайте узлы или холст. Фильтр разделов — ниже.</span>
+              <input type="search" id="graph-filter-input" class="graph-filter-input" placeholder="Фильтр узлов...">
+              <button type="button" id="graph-zoom-in" class="graph-btn">[ + ]</button>
+              <button type="button" id="graph-zoom-out" class="graph-btn">[ - ]</button>
+              <button type="button" id="graph-reset" class="graph-btn">[ Вписать ]</button>
+              <button type="button" id="graph-labels-toggle" class="graph-btn">[ Подписи: вкл ]</button>
             </div>
             <div class="global-graph-stage">
               <canvas id="global-graph-canvas"></canvas>
@@ -765,7 +777,7 @@ class Program
             """;
 
         var sidebar = BuildSidebarHtml(articles, "graph", "");
-        return BuildShellHtml("Граф знаний", "", "graph", sidebar, mainHtml);
+        return BuildShellHtml("Граф связей", "", "graph", sidebar, mainHtml);
     }
 
     static void WriteGraphJson(string outDir, List<NoteDoc> articles, Dictionary<string, NoteDoc> bySlug)

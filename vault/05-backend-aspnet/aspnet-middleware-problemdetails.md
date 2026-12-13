@@ -2,8 +2,7 @@
 title: "ASP.NET Core Pipeline: Middleware, Minimal APIs vs Controllers и ProblemDetails (RFC 9457)"
 short_title: "Middleware и ProblemDetails"
 section: "05-backend-aspnet"
-order: 5
-level: "Middle+"
+order: 6
 read_time: "6 мин"
 logos: ["dotnet", "csharp"]
 tags: ["aspnet-core", "middleware", "minimal-api", "problemdetails", "rfc9457", "backend"]

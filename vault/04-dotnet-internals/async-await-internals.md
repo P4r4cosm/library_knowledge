@@ -63,7 +63,7 @@ public ValueTask<Product?> GetProductAsync(int id, CancellationToken ct)
 
 ## `CancellationToken` — гигиена продакшена
 
-Если клиент в метро закрыл вкладку или истёк таймаут прокси (см. [[openshift-kubernetes|OpenShift Route]]), ASP.NET Core отменяет `HttpContext.RequestAborted`. Прокидывай `CancellationToken ct` **во все слои**: контроллер → сервис → EF Core / Dapper → `HttpClient` → `Task.Delay`.
+Если клиент закрыл вкладку, потерял связь или истёк таймаут прокси (см. [[openshift-kubernetes|OpenShift Route]]), ASP.NET Core отменяет `HttpContext.RequestAborted`. Прокидывайте `CancellationToken ct` **во все слои**: контроллер → сервис → EF Core / Dapper → `HttpClient` → `Task.Delay`.
 Иначе тяжёлый SQL-запрос продолжит грузить PostgreSQL ещё 30 секунд после того, как клиент уже ушёл!
 
 ```csharp
@@ -102,5 +102,5 @@ app.MapGet("/api/report", async (ReportService svc, CancellationToken ct) =>
 
 **Вариант A — сломан!** Из-за отсутствия `await` метод синхронно запускает `FirstOrDefaultAsync`, получает ещё **незавершённый** `Task`, и при `return` немедленно вызывает `scope.Dispose()`! В итоге лог-скоуп (или `using var db = ...`, или `try/catch`!) закроется **ДО** того, как выполнится запрос к БД!
 
-**Правило Senior:** опускать `async/await` (return Task напрямую) допустимо **ТОЛЬКО** в тривиальных однострочных прокси-методах без `using`, без `try/catch` и без `AsyncLocal`. Во всех остальных случаях пишите `async/await` — цена state machine ничтожна по сравнению с таким багом!
+**Практическое правило:** опускать `async/await` (`return Task` напрямую) допустимо **только** в тривиальных однострочных прокси-методах без `using`, без `try/catch` и без `AsyncLocal`. Во всех остальных случаях лучше писать `async/await` — цена state machine ничтожна по сравнению с таким багом.
 </details>

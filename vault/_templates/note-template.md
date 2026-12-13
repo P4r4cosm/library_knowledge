@@ -3,7 +3,6 @@ title: "Полный заголовок статьи"
 short_title: "Короткое название для меню и графа"
 section: "01-databases"
 order: 10
-level: "Middle+"
 read_time: "6 мин"
 logos: ["dotnet", "postgresql"]
 tags: ["tag1", "tag2"]
