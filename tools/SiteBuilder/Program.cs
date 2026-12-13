@@ -486,25 +486,25 @@ class Program
         return $"""
             <header class="topbar">
               <div class="topbar-left">
-                <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Меню">[ ≡ ]</button>
+                <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Меню">[≡]</button>
                 <a href="{rootPrefix}index.html" class="site-brand">NET.KB<span class="brand-sub">// Технический справочник (.NET / Web / Infra)</span></a>
               </div>
               <nav class="topbar-nav">
                 <span id="progress-pill" class="progress-pill">Прочитано: 0/0</span>
-                <a href="{rootPrefix}graph.html">[ Граф ]</a>
-                <a href="{rootPrefix}roadmap.html" class="hide-mobile">[ Карта тем ]</a>
-                <button type="button" id="random-note-btn" class="hide-mobile" title="Случайная статья">[ Случайная ]</button>
-                <select id="theme-select" aria-label="Выбор темы оформления" title="Выбор темы оформления">
-                  <option value="paper">Тема: Бумага 1999</option>
-                  <option value="dark">Тема: Тёмная</option>
-                  <option value="win95">Тема: Win95 / MSDN</option>
-                  <option value="borland">Тема: Turbo Pascal</option>
-                  <option value="matrix">Тема: Хакер 1998 CRT</option>
-                  <option value="amber">Тема: Янтарный CRT</option>
-                  <option value="geocities">Тема: Narod.ru 2001</option>
-                  <option value="hotdog">Тема: Hotdog Stand</option>
+                <a href="{rootPrefix}graph.html">[Граф]</a>
+                <a href="{rootPrefix}roadmap.html" class="hide-mobile">[Карта тем]</a>
+                <button type="button" id="random-note-btn" class="hide-mobile" title="Случайная статья">[Случайная]</button>
+                <select id="theme-select" aria-label="Тема оформления" title="Тема оформления">
+                  <option value="paper">Бумага 1999</option>
+                  <option value="dark">Тёмная</option>
+                  <option value="win95">Win95 / MSDN</option>
+                  <option value="borland">Turbo Pascal</option>
+                  <option value="matrix">Хакер 1998</option>
+                  <option value="amber">Янтарный CRT</option>
+                  <option value="geocities">Narod.ru 2001</option>
+                  <option value="hotdog">Hotdog Stand</option>
                 </select>
-                <button type="button" data-open-search title="Поиск (Ctrl+K)">[ Поиск ]</button>
+                <button type="button" data-open-search title="Поиск (Ctrl+K)">[Поиск]</button>
               </nav>
             </header>
             """;

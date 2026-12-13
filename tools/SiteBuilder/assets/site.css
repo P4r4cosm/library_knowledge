@@ -729,14 +729,6 @@ html[data-theme="hotdog"] .code-toolbar {
   color: #ffff00;
 }
 
-html[data-theme="hotdog"] .callout-problem {
-  color: #ffffff;
-}
-
-html[data-theme="hotdog"] .callout-problem a {
-  color: #ffff00;
-}
-
 html[data-theme="hotdog"] .topbar-nav a:hover,
 html[data-theme="hotdog"] .topbar-nav button:hover {
   color: #000000 !important;
@@ -811,19 +803,19 @@ a.wikilink::before {
   background: var(--bg-header);
   color: var(--header-text);
   border-bottom: 3px solid var(--header-accent);
-  padding: 6px 12px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  flex-wrap: nowrap;
+  gap: 6px 10px;
+  flex-wrap: wrap;
 }
 
 .topbar-left {
   display: flex;
   align-items: center;
-  gap: 10px;
-  min-width: 0;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .site-brand {
@@ -832,8 +824,9 @@ a.wikilink::before {
   font-family: var(--font-ui);
   font-weight: bold;
   font-size: 16px;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.4px;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .site-brand:hover {
@@ -851,8 +844,8 @@ a.wikilink::before {
 .topbar-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
-  flex-wrap: nowrap;
+  gap: 5px;
+  flex-wrap: wrap;
   font-family: var(--font-ui);
   font-size: 12.5px;
 }
@@ -863,16 +856,18 @@ a.wikilink::before {
   color: var(--header-text) !important;
   background: var(--bg-header-dark);
   border: 1px solid var(--border-dark);
-  padding: 3px 7px;
+  padding: 3px 6px;
   text-decoration: none;
   font-family: var(--font-ui);
   font-size: 12.5px;
+  line-height: 1.2;
   cursor: pointer;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .topbar-nav select {
-  max-width: 165px;
+  max-width: 145px;
 }
 
 .topbar-nav select option {
@@ -893,9 +888,12 @@ a.wikilink::before {
   color: var(--header-text);
   border: 1px solid var(--border-dark);
   font-family: var(--font-ui);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: bold;
-  padding: 4px 9px;
+  line-height: 1.2;
+  padding: 3px 7px;
+  white-space: nowrap;
+  flex-shrink: 0;
   cursor: pointer;
 }
 
@@ -1104,11 +1102,11 @@ a.active .nav-read-dot.is-read {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  background: var(--callout-tip-bg);
-  border: 1px solid var(--callout-tip-border);
-  padding: 2px 8px;
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-dark);
+  padding: 1px 7px;
   cursor: pointer;
-  color: var(--callout-tip-title);
+  color: var(--text-main);
   font-weight: bold;
   user-select: none;
 }
@@ -1222,6 +1220,11 @@ a.active .nav-read-dot.is-read {
   margin: 22px 0;
 }
 
+.article-body {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
 .article-body code {
   font-family: var(--font-mono);
   font-size: 0.88em;
@@ -1229,6 +1232,7 @@ a.active .nav-read-dot.is-read {
   border: 1px solid var(--inline-code-border);
   padding: 1px 4px;
   color: var(--inline-code-text);
+  overflow-wrap: anywhere;
 }
 
 /* ==================== CODE BLOCKS WITH COPY BUTTON ==================== */
@@ -1275,9 +1279,9 @@ a.active .nav-read-dot.is-read {
 }
 
 .copy-btn.copied {
-  background: var(--callout-tip-bg);
-  border-color: var(--callout-tip-accent);
-  color: var(--callout-tip-title);
+  background: var(--bg-header);
+  border-color: var(--border-dark);
+  color: var(--header-text);
   font-weight: bold;
 }
 
@@ -1310,86 +1314,44 @@ a.active .nav-read-dot.is-read {
 .hljs-comment, .hljs-quote { color: var(--hl-cmt) !important; font-style: italic; }
 .hljs-meta, .hljs-symbol { color: var(--hl-meta) !important; }
 
-/* ==================== CALLOUTS (CLASSIC HTML 4.0 FIELDSET + LEGEND) ==================== */
+/* ==================== CALLOUTS (MONOCHROME CLASSIC HTML 4.0 FIELDSET) ====================
+   No modern red/green/yellow/blue alert cards — strictly neutral monochrome frames
+   matching each theme's own paper/terminal palette.
+   ======================================================================================= */
 fieldset.callout {
   margin: 18px 0;
   padding: 10px 14px 12px;
-  border: 2px groove var(--border-dark);
+  border: 1px solid var(--border-dark);
   background: var(--bg-surface);
-  min-width: 0;
+  min-inline-size: 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+fieldset.callout-practice,
+fieldset.callout-example {
+  border-style: dashed;
 }
 
 fieldset.callout legend.callout-title {
   font-family: var(--font-ui);
   font-weight: bold;
-  font-size: 12.5px;
+  font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.4px;
-  padding: 2px 8px;
+  padding: 1px 7px;
   border: 1px solid var(--border-dark);
-  background: var(--bg-surface-alt);
+  background: var(--bg-page);
   color: var(--text-heading);
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
 .callout p:last-child,
-.callout ul:last-child {
+.callout ul:last-child,
+.callout ol:last-child {
   margin-bottom: 0;
-}
-
-fieldset.callout-problem, fieldset.callout-danger {
-  background: var(--callout-prob-bg);
-  border-color: var(--callout-prob-border);
-}
-fieldset.callout-problem legend.callout-title,
-fieldset.callout-danger legend.callout-title {
-  background: var(--callout-prob-accent);
-  color: #ffffff;
-  border-color: var(--border-dark);
-}
-
-fieldset.callout-warning, fieldset.callout-pitfall {
-  background: var(--callout-warn-bg);
-  border-color: var(--callout-warn-border);
-}
-fieldset.callout-warning legend.callout-title,
-fieldset.callout-pitfall legend.callout-title {
-  background: var(--callout-warn-accent);
-  color: #ffffff;
-  border-color: var(--border-dark);
-}
-
-fieldset.callout-practice, fieldset.callout-example {
-  background: var(--callout-prac-bg);
-  border: 2px dashed var(--callout-prac-border);
-}
-fieldset.callout-practice legend.callout-title,
-fieldset.callout-example legend.callout-title {
-  background: var(--callout-prac-accent);
-  color: #ffffff;
-  border-color: var(--border-dark);
-}
-
-fieldset.callout-tip, fieldset.callout-note, fieldset.callout-info {
-  background: var(--callout-tip-bg);
-  border-color: var(--callout-tip-border);
-}
-fieldset.callout-tip legend.callout-title,
-fieldset.callout-note legend.callout-title,
-fieldset.callout-info legend.callout-title {
-  background: var(--callout-tip-accent);
-  color: #ffffff;
-  border-color: var(--border-dark);
-}
-
-html[data-theme="borland"] fieldset.callout legend.callout-title,
-html[data-theme="matrix"] fieldset.callout legend.callout-title,
-html[data-theme="amber"] fieldset.callout legend.callout-title,
-html[data-theme="geocities"] fieldset.callout legend.callout-title {
-  color: #000000;
-}
-
-html[data-theme="hotdog"] fieldset.callout legend.callout-title {
-  color: #ffff00;
 }
 
 /* Classic retro status table on Home page + ASCII task markers */
@@ -1412,7 +1374,7 @@ html[data-theme="hotdog"] fieldset.callout legend.callout-title {
 }
 
 .task-mark.is-done {
-  color: var(--callout-tip-title);
+  color: var(--text-heading);
 }
 
 .article-body blockquote {
@@ -1823,8 +1785,17 @@ tr:nth-child(even) td {
 
 /* ==================== MOBILE MODE ==================== */
 @media (max-width: 880px) {
+  .topbar {
+    padding: 5px 8px;
+    gap: 5px 6px;
+  }
+
   .menu-toggle {
     display: inline-block;
+  }
+
+  .site-brand {
+    font-size: 14.5px;
   }
 
   .site-brand .brand-sub,
@@ -1833,10 +1804,20 @@ tr:nth-child(even) td {
     display: none;
   }
 
+  .topbar-nav {
+    gap: 4px;
+    margin-left: auto;
+  }
+
+  .topbar-nav a,
+  .topbar-nav button,
   .topbar-nav select {
-    max-width: 122px;
-    font-size: 12px;
-    padding: 3px 4px;
+    font-size: 11.5px;
+    padding: 3px 5px;
+  }
+
+  .topbar-nav select {
+    max-width: 102px;
   }
 
   .layout {
@@ -1875,12 +1856,31 @@ tr:nth-child(even) td {
   }
 
   .main {
-    padding: 14px 14px 36px;
+    padding: 12px 12px 34px;
     width: 100%;
+    max-width: 100vw;
   }
 
   .article-header h1 {
-    font-size: 23px;
+    font-size: 22px;
+  }
+
+  .toc-box {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+
+  fieldset.callout {
+    padding: 8px 10px 10px;
+  }
+
+  .code-block pre {
+    padding: 9px 10px;
+  }
+
+  .code-block pre code {
+    font-size: 12.2px;
   }
 
   .connections-grid {
@@ -1896,12 +1896,36 @@ tr:nth-child(even) td {
   }
 
   .tech-stamp img {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
+  }
+
+  .graph-filter-input {
+    flex: 1 1 100%;
+    min-width: 0;
   }
 
   .global-graph-stage {
-    height: 64vh;
-    min-height: 360px;
+    height: 62vh;
+    min-height: 340px;
+  }
+
+  .graph-inspector {
+    left: 8px;
+    right: 8px;
+    bottom: 8px;
+    max-width: none;
+  }
+}
+
+@media (max-width: 370px) {
+  .topbar-left {
+    gap: 5px;
+  }
+  .site-brand {
+    font-size: 13.5px;
+  }
+  .topbar-nav select {
+    max-width: 112px;
   }
 }

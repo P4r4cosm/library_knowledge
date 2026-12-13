@@ -629,7 +629,7 @@
           isNeighbor ||
           isCurrent ||
           isMatch ||
-          (showLabelsMode === "always" && (isLocal || scale >= 0.56));
+          (showLabelsMode === "always" && (isLocal || scale >= 0.38));
 
         if (!shouldDraw) continue;
 
