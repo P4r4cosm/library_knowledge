@@ -190,10 +190,10 @@ public static class MarkdownLite
                 var title = string.IsNullOrEmpty(customTitle) ? defaultTitle : customTitle;
                 var innerMd = string.Join("\n", quoteLines.Skip(1));
                 var innerHtml = ToHtml(innerMd);
-                sb.Append($"<div class=\"callout callout-{WebUtility.HtmlEncode(type)}\">")
-                  .Append($"<div class=\"callout-title\">[{RenderInline(title)}]</div>")
+                sb.Append($"<fieldset class=\"callout callout-{WebUtility.HtmlEncode(type)}\">")
+                  .Append($"<legend class=\"callout-title\">{RenderInline(title)}</legend>")
                   .Append(innerHtml)
-                  .AppendLine("</div>");
+                  .AppendLine("</fieldset>");
                 return;
             }
         }
@@ -269,12 +269,12 @@ public static class MarkdownLite
                 else break;
             }
 
-            // Task list checkbox support: [ ] or [x]
+            // Task list checkbox support: [ ] or [x] in crisp ASCII
             var rendered = textBuf.ToString();
             if (rendered.StartsWith("[ ] "))
-                rendered = "☐ " + RenderInline(rendered[4..]);
+                rendered = "<span class=\"task-mark\">[ ]</span> " + RenderInline(rendered[4..]);
             else if (rendered.StartsWith("[x] ", StringComparison.OrdinalIgnoreCase))
-                rendered = "☑ " + RenderInline(rendered[4..]);
+                rendered = "<span class=\"task-mark is-done\">[x]</span> " + RenderInline(rendered[4..]);
             else
                 rendered = RenderInline(rendered);
 

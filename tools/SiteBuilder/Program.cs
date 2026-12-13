@@ -445,7 +445,7 @@ class Program
                 <span>РАЗДЕЛЫ NET.KB</span>
                 <button type="button" id="sidebar-close" class="graph-btn">[ X ]</button>
               </div>
-              <button type="button" class="sidebar-search-btn" data-open-search>🔍 Поиск по базе... (Ctrl+K)</button>
+              <button type="button" class="sidebar-search-btn" data-open-search>[?] Поиск по базе... (Ctrl+K)</button>
             """);
 
         foreach (var sec in Sections.Values.OrderBy(s => s.Key, StringComparer.Ordinal))
@@ -726,13 +726,20 @@ class Program
     {
         var totalEdges = articles.Sum(a => a.OutgoingLinks.Count);
         return $"""
-            <div class="callout callout-info">
-              <div class="callout-title">[ Сводка ]</div>
-              <p>
-                Статей: <b>{articles.Count}</b> · Связей в графе: <b>{totalEdges}</b> ·
-                Отмечено прочитанными (локально): <b id="home-progress-text">0 из {articles.Count}</b> ·
-                <a href="graph.html"><b>Открыть граф связей →</b></a>
-              </p>
+            <div class="table-wrap">
+              <table class="stats-table">
+                <tbody>
+                  <tr>
+                    <th>Статей</th>
+                    <td><b>{articles.Count}</b></td>
+                    <th>Связей в графе</th>
+                    <td><b>{totalEdges}</b></td>
+                    <th>Прочитано</th>
+                    <td><b id="home-progress-text">0 из {articles.Count} (0%)</b></td>
+                    <td><a href="graph.html"><b>[ Открыть граф -&gt; ]</b></a></td>
+                  </tr>
+                </tbody>
+              </table>
             </div>
             """;
     }

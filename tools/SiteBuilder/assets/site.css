@@ -1310,22 +1310,25 @@ a.active .nav-read-dot.is-read {
 .hljs-comment, .hljs-quote { color: var(--hl-cmt) !important; font-style: italic; }
 .hljs-meta, .hljs-symbol { color: var(--hl-meta) !important; }
 
-/* ==================== CALLOUTS ==================== */
-.callout {
-  margin: 16px 0;
-  padding: 10px 14px;
-  border: 2px ridge var(--border-dark);
-  border-left: 6px solid var(--border-dark);
+/* ==================== CALLOUTS (CLASSIC HTML 4.0 FIELDSET + LEGEND) ==================== */
+fieldset.callout {
+  margin: 18px 0;
+  padding: 10px 14px 12px;
+  border: 2px groove var(--border-dark);
   background: var(--bg-surface);
+  min-width: 0;
 }
 
-.callout-title {
+fieldset.callout legend.callout-title {
   font-family: var(--font-ui);
   font-weight: bold;
-  font-size: 13px;
+  font-size: 12.5px;
   text-transform: uppercase;
-  margin-bottom: 6px;
-  letter-spacing: 0.3px;
+  letter-spacing: 0.4px;
+  padding: 2px 8px;
+  border: 1px solid var(--border-dark);
+  background: var(--bg-surface-alt);
+  color: var(--text-heading);
 }
 
 .callout p:last-child,
@@ -1333,33 +1336,84 @@ a.active .nav-read-dot.is-read {
   margin-bottom: 0;
 }
 
-.callout-problem, .callout-danger {
+fieldset.callout-problem, fieldset.callout-danger {
   background: var(--callout-prob-bg);
   border-color: var(--callout-prob-border);
-  border-left-color: var(--callout-prob-accent);
 }
-.callout-problem .callout-title, .callout-danger .callout-title { color: var(--callout-prob-title); }
+fieldset.callout-problem legend.callout-title,
+fieldset.callout-danger legend.callout-title {
+  background: var(--callout-prob-accent);
+  color: #ffffff;
+  border-color: var(--border-dark);
+}
 
-.callout-warning, .callout-pitfall {
+fieldset.callout-warning, fieldset.callout-pitfall {
   background: var(--callout-warn-bg);
   border-color: var(--callout-warn-border);
-  border-left-color: var(--callout-warn-accent);
 }
-.callout-warning .callout-title, .callout-pitfall .callout-title { color: var(--callout-warn-title); }
+fieldset.callout-warning legend.callout-title,
+fieldset.callout-pitfall legend.callout-title {
+  background: var(--callout-warn-accent);
+  color: #ffffff;
+  border-color: var(--border-dark);
+}
 
-.callout-practice, .callout-example {
+fieldset.callout-practice, fieldset.callout-example {
   background: var(--callout-prac-bg);
   border: 2px dashed var(--callout-prac-border);
-  border-left: 6px solid var(--callout-prac-accent);
 }
-.callout-practice .callout-title, .callout-example .callout-title { color: var(--callout-prac-title); }
+fieldset.callout-practice legend.callout-title,
+fieldset.callout-example legend.callout-title {
+  background: var(--callout-prac-accent);
+  color: #ffffff;
+  border-color: var(--border-dark);
+}
 
-.callout-tip, .callout-note, .callout-info {
+fieldset.callout-tip, fieldset.callout-note, fieldset.callout-info {
   background: var(--callout-tip-bg);
   border-color: var(--callout-tip-border);
-  border-left-color: var(--callout-tip-accent);
 }
-.callout-tip .callout-title, .callout-note .callout-title, .callout-info .callout-title { color: var(--callout-tip-title); }
+fieldset.callout-tip legend.callout-title,
+fieldset.callout-note legend.callout-title,
+fieldset.callout-info legend.callout-title {
+  background: var(--callout-tip-accent);
+  color: #ffffff;
+  border-color: var(--border-dark);
+}
+
+html[data-theme="borland"] fieldset.callout legend.callout-title,
+html[data-theme="matrix"] fieldset.callout legend.callout-title,
+html[data-theme="amber"] fieldset.callout legend.callout-title,
+html[data-theme="geocities"] fieldset.callout legend.callout-title {
+  color: #000000;
+}
+
+html[data-theme="hotdog"] fieldset.callout legend.callout-title {
+  color: #ffff00;
+}
+
+/* Classic retro status table on Home page + ASCII task markers */
+.stats-table {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  border: 2px outset var(--border-dark);
+}
+
+.stats-table th,
+.stats-table td {
+  white-space: nowrap;
+  padding: 5px 10px;
+}
+
+.task-mark {
+  font-family: var(--font-mono);
+  font-weight: bold;
+  color: var(--text-muted);
+}
+
+.task-mark.is-done {
+  color: var(--callout-tip-title);
+}
 
 .article-body blockquote {
   margin: 14px 0;

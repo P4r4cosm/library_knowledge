@@ -71,7 +71,7 @@
       const isRead = readSet.has(id);
       if (isRead) done++;
       if (dot) {
-        dot.textContent = isRead ? "[✓]" : "[ ]";
+        dot.textContent = isRead ? "[x]" : "[ ]";
         dot.classList.toggle("is-read", isRead);
       }
     });
@@ -745,7 +745,7 @@
       if (!inspector) return;
       const isRead = readSet.has(n.id);
       inspector.innerHTML = `
-        <div style="font-family:monospace;font-size:11px;color:var(--text-muted);">[${escapeHtml(n.sectionTitle)}] ${isRead ? "✓ Прочитано" : ""}</div>
+        <div style="font-family:monospace;font-size:11px;color:var(--text-muted);">[${escapeHtml(n.sectionTitle)}] ${isRead ? "[x] Прочитано" : "[ ] Не прочитано"}</div>
         <div style="font-weight:bold;margin:3px 0 5px;">${escapeHtml(n.title)}</div>
         <div style="font-size:12px;color:var(--text-main);margin-bottom:7px;">${escapeHtml(n.summary || "")}</div>
         <div style="font-family:monospace;font-size:11px;margin-bottom:8px;color:var(--text-muted);">Связей: ${n.degree}</div>
