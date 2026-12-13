@@ -90,12 +90,12 @@
   --graph-node-focus: #000000;
   --graph-read-ring: #1b8a24;
 
-  /* Classic old-web typography: genuine serif for reading + classic Courier monospace */
-  --font-body: "Times New Roman", Times, "Liberation Serif", Georgia, serif;
-  --font-heading: "Times New Roman", Times, Georgia, serif;
+  /* Classic old-programmer monospace typography across the entire site (like RFC / man / menu) */
+  --font-body: "Courier New", Courier, "Lucida Console", Consolas, monospace;
+  --font-heading: "Courier New", Courier, "Lucida Console", Consolas, monospace;
   --font-ui: "Courier New", Courier, "Lucida Console", Consolas, monospace;
   --font-mono: "Courier New", Courier, Consolas, monospace;
-  --body-size: 16.5px;
+  --body-size: 14.8px;
   --body-line: 1.56;
   --scanline-opacity: 0;
   --diagram-filter: none;
@@ -623,9 +623,9 @@ html[data-theme="geocities"] {
   --graph-read-ring: #00ff00;
 
   --font-body: "Courier New", Courier, monospace;
-  --font-heading: "Times New Roman", Georgia, serif;
-  --body-size: 15px;
-  --body-line: 1.55;
+  --font-heading: "Courier New", Courier, monospace;
+  --body-size: 14.8px;
+  --body-line: 1.54;
   --diagram-filter: brightness(0.92);
 }
 
@@ -709,7 +709,7 @@ html[data-theme="hotdog"] {
   --graph-node-focus: #ff0000;
   --graph-read-ring: #008000;
 
-  --font-body: "Times New Roman", Times, Georgia, serif;
+  --font-body: "Courier New", Courier, monospace;
   --font-heading: "Courier New", Courier, monospace;
 }
 
@@ -1075,8 +1075,8 @@ a.active .nav-read-dot.is-read {
 
 .article-header h1 {
   font-family: var(--font-heading);
-  font-size: 28px;
-  line-height: 1.22;
+  font-size: 23px;
+  line-height: 1.28;
   margin: 0 0 10px;
   color: var(--text-heading);
 }
@@ -1187,7 +1187,7 @@ a.active .nav-read-dot.is-read {
 /* ==================== PROSE & TYPOGRAPHY ==================== */
 .article-body h2 {
   font-family: var(--font-heading);
-  font-size: 22px;
+  font-size: 18.5px;
   margin: 26px 0 10px;
   padding-bottom: 4px;
   border-bottom: 1px solid var(--border-dark);
@@ -1196,7 +1196,7 @@ a.active .nav-read-dot.is-read {
 
 .article-body h3 {
   font-family: var(--font-heading);
-  font-size: 18px;
+  font-size: 16px;
   margin: 18px 0 8px;
   color: var(--text-heading);
 }
@@ -1862,7 +1862,7 @@ tr:nth-child(even) td {
   }
 
   .article-header h1 {
-    font-size: 22px;
+    font-size: 19px;
   }
 
   .toc-box {
