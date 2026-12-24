@@ -90,3 +90,5 @@ public sealed class OrderHandler(
 
 **Исправление:** создавать `using var scope = _scopeFactory.CreateScope();` — тогда при выходе из блока `scope.Dispose()` вызовет `Dispose()` у `AuditWriter` и немедленно освободит ссылку для GC.
 </details>
+
+**См. также:** [[solid-principles-dotnet|SOLID (DIP и DI)]], [[patterns-creational-dotnet|Порождающие паттерны (Factory / Singleton через DI)]], [[patterns-structural-dotnet|Decorator в DI]].

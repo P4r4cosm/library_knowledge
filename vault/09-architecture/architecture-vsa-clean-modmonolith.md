@@ -86,3 +86,5 @@ public static class GetOrderSummary
 2. **Общение через контракты и события:** модули не лезут в `Internal`/`Infrastructure` друг друга (проверяется автоматическим архитектурным тестом в [[testing-xunit-testcontainers|xUnit]]).
 3. **Единый деплой и простая отладка:** один процесс .NET 10, одна БД на старте, но с возможностью безболезненно выпилить любой модуль в отдельный контейнер/сервис, когда бизнес реально вырастет.
 </details>
+
+**См. также:** [[solid-principles-dotnet|Принципы SOLID]], [[kiss-yagni-dry|KISS, YAGNI и DRY]], [[patterns-structural-dotnet|Структурные паттерны]], [[patterns-behavioral-dotnet|Поведенческие паттерны]].

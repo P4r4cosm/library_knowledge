@@ -71,6 +71,11 @@ short_title: "Карта тем"
 ## 09. Архитектура и распределённые системы
 - [x] [[architecture-vsa-clean-modmonolith|Clean Architecture vs Vertical Slice vs Modular Monolith]]
 - [x] [[concurrency-locking-idempotency|Конкурентность: Optimistic/Pessimistic Locking и Idempotency Key]]
+- [x] [[solid-principles-dotnet|Принципы SOLID в .NET: реальный смысл, нарушения и границы применимости]]
+- [x] [[kiss-yagni-dry|KISS, YAGNI и DRY (Rule of Three): защита от преждевременных абстракций]]
+- [x] [[patterns-creational-dotnet|Порождающие паттерны в .NET: Factory, Builder, Singleton и Prototype]]
+- [x] [[patterns-structural-dotnet|Структурные паттерны в .NET: Decorator, Adapter, Facade и Proxy]]
+- [x] [[patterns-behavioral-dotnet|Поведенческие паттерны в .NET: Strategy, Chain of Responsibility, Observer, State, Mediator]]
 - [ ] DDD на практике: Агрегаты, Value Objects, Domain Events и границы контекстов
 - [ ] Паттерны микросервисов: Saga (Orchestration vs Choreography), API Gateway (YARP)
 
