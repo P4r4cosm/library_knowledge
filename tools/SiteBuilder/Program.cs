@@ -49,6 +49,7 @@ class Program
         ["08-testing"]         = new("08-testing",         "08. Тестирование (xUnit/bUnit)", "Тесты",         "#33a02c", ["xunit", "blazor"]),
         ["09-architecture"]    = new("09-architecture",    "09. Архитектура и распределёнка","Архитектура",   "#8c510a", ["dotnet", "postgresql"]),
         ["10-ai-agents"]       = new("10-ai-agents",       "10. AI-агенты и база знаний",    "AI-агенты",     "#444444", ["git", "markdown"]),
+        ["11-algorithms"]      = new("11-algorithms",      "11. Алгоритмы и лайвкодинг",     "Алгоритмы",     "#c51b8a", ["csharp", "leetcode", "dotnet"]),
     };
 
     private static readonly Dictionary<string, string> LogoLabels = new(StringComparer.OrdinalIgnoreCase)
@@ -78,6 +79,7 @@ class Program
         ["xunit"] = "xUnit",
         ["git"] = "Git",
         ["markdown"] = "Obsidian/MD",
+        ["leetcode"] = "LeetCode",
     };
 
     static int Main(string[] args)

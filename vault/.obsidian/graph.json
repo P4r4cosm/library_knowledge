@@ -15,7 +15,8 @@
     { "query": "path:07-devops", "color": { "a": 1, "rgb": 32896 } },
     { "query": "path:08-testing", "color": { "a": 1, "rgb": 3383340 } },
     { "query": "path:09-architecture", "color": { "a": 1, "rgb": 9195786 } },
-    { "query": "path:10-ai-agents", "color": { "a": 1, "rgb": 4473924 } }
+    { "query": "path:10-ai-agents", "color": { "a": 1, "rgb": 4473924 } },
+    { "query": "path:11-algorithms", "color": { "a": 1, "rgb": 12917642 } }
   ],
   "showArrow": true,
   "textFadeMultiplier": 0,

@@ -105,3 +105,5 @@ protected override async Task ExecuteAsync(CancellationToken stoppingToken)
    - Для **in-memory** очередей всегда используйте `Channel.CreateBounded<T>(capacity)` (защита памяти через backpressure).
    - А отправка писем при регистрации — это **бизнес-важная задача, которая должна пережить рестарт пода**, поэтому ей вообще не место в `Channel<T>` в RAM! Её нужно сохранять через **[[transactional-outbox|Transactional Outbox]] + [[rabbitmq-architecture|RabbitMQ]]**!
 </details>
+
+**См. также:** [[dotnet-livecoding-applied-tasks|Реализация Sliding Window Rate Limiter с нуля на C#]], [[async-await-internals|async/await и ThreadPool]].

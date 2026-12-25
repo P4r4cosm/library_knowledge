@@ -112,4 +112,4 @@ cache.Set($"rate:{currency}", rate, entryOptions);
 4. **Глобальный лимит 60 req/min на клиента:** **только `Redis`** (атомарный `INCR` + `EXPIRE` или Sliding Window Lua-скрипт). Локальный `IMemoryCache` на 4 подах пропустил бы до `60 × 4 = 240` запросов в минуту!
 </details>
 
-**См. также:** [[caching-hybridcache-redis|HybridCache в .NET 9/10]], [[ratelimiting-channels-shutdown|Output Caching и Rate Limiting]], [[dotnet-memory-gc|Память и GC в .NET]].
+**См. также:** [[caching-hybridcache-redis|HybridCache в .NET 9/10]], [[ratelimiting-channels-shutdown|Output Caching и Rate Limiting]], [[dotnet-memory-gc|Память и GC в .NET]], [[linked-lists-stacks-queues-monotonic|Устройство LRU Cache за O(1)]], [[dotnet-livecoding-applied-tasks|Потокобезопасный Single-Flight TTL Cache]].

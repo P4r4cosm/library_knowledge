@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" font-family="Consolas, monospace">
+  <rect width="780" height="420" fill="#fcfcf7" stroke="#888" stroke-width="1.5"/>
+  <rect x="0" y="0" width="780" height="28" fill="#1a355b"/>
+  <text x="12" y="19" fill="#fff" font-size="12.5" font-weight="bold">Карта выбора алгоритма на лайвкодинге: признаки условия -> паттерн -> сложность</text>
+
+  <!-- Row 1 -->
+  <rect x="14" y="42" width="240" height="106" fill="#eef4fc" stroke="#1a355b" stroke-width="1.4"/>
+  <rect x="14" y="42" width="240" height="22" fill="#d3e2f5"/>
+  <text x="134" y="57" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#122845">Массив / Строка (несорт.)</text>
+  <text x="24" y="80" font-size="9.5" fill="#111">- Пара / частота -> HashMap O(N)</text>
+  <text x="24" y="96" font-size="9.5" fill="#111">- Подмассив суммы K -> Prefix+Map</text>
+  <text x="24" y="112" font-size="9.5" fill="#111">- Окно (нет отриц.) -> Sliding Win</text>
+  <text x="24" y="128" font-size="9.5" fill="#111">- Ближ. больше/меньше -> Mono Stack</text>
+  <text x="24" y="142" font-size="9" fill="#555">Цель: уйти с O(N^2) на O(N)</text>
+
+  <rect x="270" y="42" width="240" height="106" fill="#eef8ee" stroke="#2e7d32" stroke-width="1.4"/>
+  <rect x="270" y="42" width="240" height="22" fill="#cde8cf"/>
+  <text x="390" y="57" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#145217">Отсортировано / Монотонно</text>
+  <text x="280" y="80" font-size="9.5" fill="#111">- Поиск границы -> Binary Search</text>
+  <text x="280" y="96" font-size="9.5" fill="#111">- Min-Max ответа -> BS по ответу</text>
+  <text x="280" y="112" font-size="9.5" fill="#111">- Пара/тройка -> Two Pointers</text>
+  <text x="280" y="128" font-size="9.5" fill="#111">- Интервалы -> Sort + Sweep Line</text>
+  <text x="280" y="142" font-size="9" fill="#555">Цель: O(log N) или O(N log N)</text>
+
+  <rect x="526" y="42" width="240" height="106" fill="#fffce0" stroke="#b8860b" stroke-width="1.4"/>
+  <rect x="526" y="42" width="240" height="22" fill="#f5e9a8"/>
+  <text x="646" y="57" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#6b4b00">Top-K / Поток / Слияние K</text>
+  <text x="536" y="80" font-size="9.5" fill="#111">- Top-K эл-тов -> MinHeap size K</text>
+  <text x="536" y="96" font-size="9.5" fill="#111">- Медиана потока -> 2 Heaps</text>
+  <text x="536" y="112" font-size="9.5" fill="#111">- Merge K Lists -> PriorityQueue</text>
+  <text x="536" y="128" font-size="9.5" fill="#111">- K-й элемент -> QuickSelect O(N)</text>
+  <text x="536" y="142" font-size="9" fill="#555">Цель: O(N log K) вместо N log N</text>
+
+  <!-- Row 2 -->
+  <rect x="14" y="162" width="240" height="114" fill="#f7eef9" stroke="#6a3d9a" stroke-width="1.4"/>
+  <rect x="14" y="162" width="240" height="22" fill="#e2cef0"/>
+  <text x="134" y="177" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#421d6b">Деревья, Префиксы, Списки</text>
+  <text x="24" y="200" font-size="9.5" fill="#111">- По уровням -> BFS (Queue)</text>
+  <text x="24" y="216" font-size="9.5" fill="#111">- Высота / LCA / пути -> DFS</text>
+  <text x="24" y="232" font-size="9.5" fill="#111">- Префиксы строк -> Trie</text>
+  <text x="24" y="248" font-size="9.5" fill="#111">- Цикл / середина -> Fast &amp; Slow</text>
+  <text x="24" y="264" font-size="9.5" fill="#111">- LRU Cache O(1) -> Map + DList</text>
+
+  <rect x="270" y="162" width="240" height="114" fill="#fff4f2" stroke="#c62828" stroke-width="1.4"/>
+  <rect x="270" y="162" width="240" height="22" fill="#f7d7d4"/>
+  <text x="390" y="177" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#8c1111">Графы, Сетки, Зависимости</text>
+  <text x="280" y="200" font-size="9.5" fill="#111">- Кратч. путь (вес=1) -> BFS</text>
+  <text x="280" y="216" font-size="9.5" fill="#111">- Кратч. путь (вес>=0) -> Dijkstra</text>
+  <text x="280" y="232" font-size="9.5" fill="#111">- Порядок задач -> Topo Sort</text>
+  <text x="280" y="248" font-size="9.5" fill="#111">- Компоненты связности -> DSU/DFS</text>
+  <text x="280" y="264" font-size="9.5" fill="#111">- Волна от неск. точек -> Multi-BFS</text>
+
+  <rect x="526" y="162" width="240" height="114" fill="#edf7f7" stroke="#008080" stroke-width="1.4"/>
+  <rect x="526" y="162" width="240" height="22" fill="#c7e8e8"/>
+  <text x="646" y="177" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#004d4d">Комбинаторика и Оптимизация</text>
+  <text x="536" y="200" font-size="9.5" fill="#111">- ВСЕ варианты (N&lt;=20) -> Backtrack</text>
+  <text x="536" y="216" font-size="9.5" fill="#111">- Кол-во способов / Min-Max -> DP</text>
+  <text x="536" y="232" font-size="9.5" fill="#111">- 2 строки / сетка -> 2D DP</text>
+  <text x="536" y="248" font-size="9.5" fill="#111">- Набор предметов -> Knapsack DP</text>
+  <text x="536" y="264" font-size="9.5" fill="#111">- Локальный выбор -> Greedy (докажи!)</text>
+
+  <!-- Bottom table: Constraints cheat sheet -->
+  <rect x="14" y="290" width="752" height="116" fill="#f3f2e8" stroke="#888" stroke-width="1.3"/>
+  <rect x="14" y="290" width="752" height="22" fill="#dcdad0"/>
+  <text x="26" y="305" font-size="10.5" font-weight="bold" fill="#1a355b">Шпаргалка по ограничению N (~10^8 операций/сек в C#):</text>
+
+  <text x="26" y="330" font-size="9.5" fill="#111">N &lt;= 10..12   -> O(N!)      : перестановки, N-Queens, коммивояжёр (Backtracking)</text>
+  <text x="26" y="346" font-size="9.5" fill="#111">N &lt;= 20..25   -> O(2^N)     : подмножества, bitmask DP, перебор с отсечением</text>
+  <text x="26" y="362" font-size="9.5" fill="#111">N &lt;= 500      -> O(N^3)     : Floyd-Warshall, интервальное DP, 3 вложенных цикла</text>
+  <text x="26" y="378" font-size="9.5" fill="#111">N &lt;= 5 000    -> O(N^2)     : 2D DP (LCS, Edit Distance), квадратичный LIS</text>
+  <text x="26" y="394" font-size="9.5" fill="#111">N &lt;= 10^5..6  -> O(N log N) / O(N) : Sort, Heap, Binary Search, HashMap, Two Pointers, Sliding Window, BFS/DFS</text>
+</svg>

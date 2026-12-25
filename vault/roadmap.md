@@ -81,3 +81,15 @@ short_title: "Карта тем"
 
 ## 10. Работа с AI-агентами
 - [x] [[ai-agents-best-practices|AI-агенты в разработке: контекст, Skills/Rules/MCP и Knowledge Base в Git]]
+
+## 11. Алгоритмы, структуры данных и лайвкодинг
+- [x] [[livecoding-strategy-and-complexity|Алгоритмический лайвкодинг и Big-O: протокол прохождения, ограничения и оценка сложности]]
+- [x] [[arrays-hashing-two-pointers-sliding-window|Массивы, хеш-таблицы, Two Pointers, Sliding Window и Prefix Sum в C#]]
+- [x] [[linked-lists-stacks-queues-monotonic|Связные списки, стеки, очереди, Monotonic Stack и LRU Cache в C#]]
+- [x] [[binary-search-and-sorting-intervals|Бинарный поиск (включая поиск по ответу), сортировки и интервалы]]
+- [x] [[trees-bst-trie-and-heap|Деревья (DFS/BFS), BST, Trie и кучи (PriorityQueue в .NET)]]
+- [x] [[graphs-bfs-dfs-topo-dijkstra-dsu|Графы: BFS, DFS, топологическая сортировка, Дейкстра и Union-Find (DSU)]]
+- [x] [[backtracking-and-dynamic-programming|Backtracking (перебор с откатом) и динамическое программирование (DP)]]
+- [x] [[dotnet-livecoding-applied-tasks|Прикладной лайвкодинг на C# / .NET: Concurrency, Rate Limiter, TTL Cache и код-ревью]]
+- [ ] Битовые операции (Bit Manipulation), математика и теория чисел для интервью
+- [ ] Дерево отрезков (Segment Tree) и дерево Фенвика (Fenwick Tree / BIT)
